@@ -8,14 +8,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="history.css">
   <script defer src="history.js"></script>
+  <link rel="stylesheet" href="workspace.css">
+  <script defer src="navigation.js"></script>
   <script src="session.js"></script>
 </head>
-<body>
-<header><div class="wrap line">
-  <a class="brand" href="/"><img src="mark.svg" alt="" width="34">RagDiff</a>
-  <span class="subtitle">RAG 回归评估　v1.0</span>
-  <nav><a class="batchLink" href="/insights.html">链路诊断</a><a class="batchLink" href="/monitor.html">质量监控</a><a class="batchLink" href="/datasets.html">数据集</a><a href="/costs.html">评测费用</a><a href="/">评估看板</a><a href="/batch.html">批量评测</a><a class="here" href="/history.html">实验历史</a></nav>
-</div></header>
+<body class="workspacePage historyPage">
+<header class="rdTop">
+  <div class="pageTools"></div>
+</header>
 <main class="wrap">
   <div class="line intro">
     <div><div class="line"><h1>实验历史</h1><span id="db" class="chip">连接中</span></div>
@@ -23,6 +23,12 @@
     <div class="actions"><button id="examples" disabled>生成模拟实验</button><a class="primary" href="/batch.html">＋ 新建批次</a></div>
   </div>
   <div id="error" role="alert" hidden></div>
+  <section class="box storageHelp" id="storageHelp" hidden>
+    <h2>连接 MySQL 后即可保存和对比实验</h2>
+    <p>在项目目录运行 <code>start-history.ps1</code>，或设置数据库连接变量后重启服务。</p>
+    <details><summary>查看连接变量</summary><p><code>RAGDIFF_DB_URL</code>、<code>RAGDIFF_DB_USER</code>、<code>RAGDIFF_DB_PASSWORD</code></p></details>
+    <a href="/" class="link">返回看板，查看示例评测 →</a>
+  </section>
   <section id="trend" class="box" hidden>
     <div class="line heading">
       <h2>评测趋势 <small id="scope"></small></h2>

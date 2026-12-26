@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="batch.css">
   <script defer src="analytics.js"></script>
   <script defer src="batch.js"></script>
+  <link rel="stylesheet" href="workspace.css">
+  <script defer src="navigation.js"></script>
   <script src="session.js"></script>
 </head>
-<body>
-<header><div class="wrap line">
-  <a class="brand" href="/"><img src="mark.svg" width="34" alt="">RagDiff</a>
-  <span class="subtitle">RAG 回归评估　v1.0</span>
-  <nav><a class="batchLink" href="/insights.html">链路诊断</a><a class="batchLink" href="/monitor.html">质量监控</a><a class="batchLink" href="/datasets.html">数据集</a><a href="/costs.html">评测费用</a><a href="/history.html">实验历史</a><a href="/">评估看板</a><a href="/examples/suite.json" download>下载题集模板 ↓</a></nav>
-</div></header>
+<body class="workspacePage batchPage">
+<header class="rdTop">
+  <div class="pageTools"><a href="/examples/suite.json" download>下载题集模板 ↓</a></div>
+</header>
 <main class="wrap">
   <div class="line intro">
     <div><h1>批量评测</h1><div class="meta">自动请求基线与候选接口，按题配对后检查质量门槛。</div></div>

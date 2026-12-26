@@ -59,12 +59,16 @@ function render() {
   $('difficulty').replaceChildren(new Option('全部难度',''),...Object.entries(difficultyNames).map(([k,v])=>new Option(v,k)));
   const categories = [...new Set(data.cases.map(s => s.category))];
   $('meta').textContent = data.cases.length + ' 条样本　/　' + categories.length + ' 个分类　/　' + baseline + '  →  ' + candidate;
+  const gateStatus = !checks.length ? 'unset' : passed ? 'passed' : 'failed';
+  const gateIcon = !checks.length ? 'M7 12h10' : passed ? 'M7 12l3.5 3.5L17 9' : 'M8 8l8 8M8 16l8-8';
   $('summary').innerHTML = ['recall','answerF1','p95Ms'].map(key => {
     const m = metrics[key];
     return '<article class="box"><div class="sub">' + labels[key] + '</div><div class="value">' +
       fmt(m?.candidate,key) + (m ? '<b class="pill '+ tone(m.delta,key) +'">'+change(m.delta,key)+'</b>' : '') +
       '</div><div class="sub">基线　' + fmt(m?.baseline,key) + '</div></article>';
-  }).join('') + '<button class="gate '+ (passed ? '' : 'failed') +'" id="gate"><span>质量门槛　↗</span><strong>' +
+  }).join('') + '<button class="gate '+gateStatus+'" id="gate"><span class="gateTitle">质量门禁'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5h13v13"/></svg></span><strong>'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="'+gateIcon+'"/></svg>' +
     (checks.length ? (passed ? '全部通过' : '未通过') : '未设置') + '</strong><span>' +
     (checks.length ? checks.filter(c => c.passed).length + ' / ' + checks.length + ' 项检查通过' : '查看可用规则') + '</span></button>';
   $('gate').onclick = showGate;
@@ -121,19 +125,27 @@ function renderChanges() {
   const groups = ['up','flat','down'];
   const rows = report.rows.filter(r => outcome(r) !== 'na');
   const count = g => rows.filter(r => outcome(r) === g).length;
-  $('totals').innerHTML = groups.map(g => '<span class="'+g+'"><b>'+count(g)+'</b> '+states[g]+'</span>').join('');
-  $('strip').innerHTML = groups.map(g => '<i class="'+g+'" style="width:'+percent(count(g)/rows.length)+'"></i>').join('');
+  $('totals').innerHTML = groups.map(g => '<button class="'+g+'" data-state="'+g+
+    '" title="筛选'+states[g]+'样本"'+(count(g)?'':' disabled')+'><b>'+count(g)+'</b>'+states[g]+'</button>').join('');
+  $('strip').innerHTML = groups.map(g => '<i class="'+g+'" style="width:'+percent(rows.length ? count(g)/rows.length : 0)+'"></i>').join('');
   $('matrix').scrollTop = 0;
   $('matrix').innerHTML = report.rows.map((r,i) => {
     const g = outcome(r);
+    const arrow = g==='up' ? 'M5 18L18 5M6 5h12v12' : g==='down' ? 'M5 5l13 13M6 18h12V6' : '';
     return '<button class="'+g+'" data-index="'+i+'" title="'+esc(r.id+' · '+states[g]+' · '+data.cases[i].question)+'" aria-label="'+
-      esc(r.id+' '+states[g])+'">'+String(i+1).padStart(2,'0')+'</button>';
+      esc(r.id+' '+states[g])+'">'+String(i+1).padStart(2,'0')+
+      (arrow?'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+arrow+'"/></svg>':'')+'</button>';
   }).join('');
-  $('hint').textContent = '点击编号查看原始记录' + (rows.length < report.rows.length ? '　·　虚线表示不适用' : '');
+  $('hint').textContent = '点数量筛选样本，点编号查看详情' + (rows.length < report.rows.length ? ' · 虚线表示不适用' : '');
   page = 0;
   renderRows();
 }
+const filters = ['category','difficulty','state','signal','query'];
 function renderRows() {
+  $('resetFilters').hidden = !filters.some(id => $(id).value);
+  for (const button of $('totals').children) {
+    button.setAttribute('aria-pressed',String(states[button.dataset.state] === $('state').value));
+  }
   const key = $('metric').value, q = $('query').value.toLowerCase().trim();
   const order = ['down','up','flat','na'];
   const items = report.rows.map((row,i) => ({row,i,s:data.cases[i],g:outcome(row)}))
@@ -221,7 +233,22 @@ $('matrix').onclick = $('rows').onclick = e => {
   if (item) showSample(Number(item.dataset.index));
 };
 $('metric').onchange = renderChanges;
-for (const id of ['category','difficulty','state','signal','query']) $(id).oninput = () => { page = 0; renderRows(); };
+function filterCases(state) {
+  for (const id of filters) $(id).value = '';
+  $('state').value = state;
+  page = 0;
+  renderRows();
+}
+$('totals').onclick = event => {
+  const button = event.target.closest('[data-state]');
+  if (!button) return;
+  const state = states[button.dataset.state];
+  filterCases($('state').value===state ? '' : state);
+  $('state').focus({preventScroll:true});
+  document.querySelector('.cases').scrollIntoView({block:'start'});
+};
+$('resetFilters').onclick = () => { filterCases(''); $('query').focus(); };
+for (const id of filters) $(id).oninput = () => { page = 0; renderRows(); };
 $('cutoff').onsubmit = e => {
   e.preventDefault();
   evaluate(JSON.stringify({...data,k:Number($('k').value)}),demo,true);

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="586" viewBox="0 0 1180 586" role="img" aria-labelledby="title desc">
-  <title id="title">RagDiff 1.0 系统架构</title>
+  <title id="title">RagDiff 1.0.1 系统架构</title>
   <desc id="desc">团队请求经 JWT、项目角色检查后进入业务服务。队列以 MySQL 为准，Redis 分发任务。命令行共享评测内核。</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#57897d"/></marker>
@@ -15,7 +15,7 @@
   <rect width="1180" height="586" rx="20" fill="#f1f6f4"/>
   <rect width="1180" height="72" rx="20" fill="#103e35"/><path d="M0 48h1180v24H0z" fill="#103e35"/>
   <text x="30" y="45" style="font-size:25px;fill:white">RagDiff　/　系统架构</text>
-  <text x="1148" y="44" text-anchor="end" style="font-size:16px;fill:#b6e2d6">Java 17　 ·　 Spring Boot 3　 ·　 v1.0</text>
+  <text x="1148" y="44" text-anchor="end" style="font-size:16px;fill:#b6e2d6">Java 17　 ·　 Spring Boot 3　 ·　 v1.0.1</text>
   <g text-anchor="middle">
     <text x="140" y="113" class="cap">访问入口</text><text x="445" y="113" class="cap">身份与业务</text>
     <text x="757" y="113" class="cap">评测服务</text><text x="1040" y="113" class="cap">存储与外部服务</text>

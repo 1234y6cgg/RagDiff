@@ -12,7 +12,13 @@ async function loadCosts() {
   try {
     const response=await fetch(demo?'/api/judge/demo':'/api/history/costs?days='+$('days').value,{cache:'no-store'});
     const data=await response.json();
-    if (!response.ok) throw Error(response.status===503?'请使用 MySQL 模式查看历史费用。也可以先查看模拟数据。':data.error||'读取失败');
+    if (!demo && response.status===503) {
+      $('days').hidden=true;
+      $('dashboard').innerHTML='<section class="box storageHelp"><h2>历史费用需要连接 MySQL</h2><p>可先用三组模拟数据查看模型用量、单价和裁判分歧，不会调用外部接口。</p><button id="sample" class="primary">查看模拟费用</button></section>';
+      $('sample').onclick=()=>$('toggle').click();
+      return;
+    }
+    if (!response.ok) throw Error(data.error||'读取失败');
     const analysis=demo?data.report.judge.analysis:null;
     const rows=demo?lines(analysis):data.models;
     if (!rows.length) {

@@ -16,7 +16,7 @@ class ApiDocs {
                 .addSecuritySchemes("jwt",new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT"))
                 .addSecuritySchemes("project",new SecurityScheme().type(SecurityScheme.Type.APIKEY)
                         .in(SecurityScheme.In.HEADER).name("X-Project-Id").description("登录后从 profile.projects 选择项目 id"));
-        return new OpenAPI().components(schemas).info(new Info().title("RagDiff API").version("1.0.0")
+        return new OpenAPI().components(schemas).info(new Info().title("RagDiff API").version("1.0.1")
                 .description("团队模式先调用 POST /api/auth/login，在 Authorize 填入原始 token 和项目编号。单人模式仅供本机使用。"));
     }
 

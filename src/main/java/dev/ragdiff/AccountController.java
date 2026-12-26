@@ -32,7 +32,7 @@ final class AccountController {
 
     @GetMapping("/status")
     @Operation(summary="读取运行模式和服务版本")
-    Map<String,Object> status() { return Map.of("team",accounts.team(),"version","1.0.0"); }
+    Map<String,Object> status() { return Map.of("team",accounts.team(),"version","1.0.1"); }
 
     @PostMapping("/login")
     @Operation(summary="登录并获取一小时有效的 JWT 与项目列表")

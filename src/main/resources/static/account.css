@@ -1,8 +1,20 @@
 main {padding-bottom:36px}
-.login {width:min(440px,100%);margin:9vh auto;overflow:hidden;border:1px solid var(--border);border-radius:18px;background:white;box-shadow:0 12px 34px #1443380b}
-.cover {border-radius:15px;padding:28px;color:#bce6d8;background:repeating-radial-gradient(circle at 106% 146%,transparent 0 13px,#72c5ad23 14px,transparent 15px),#103e35}
-.login .cover {border-radius:0}
-.cover img {background:white;padding:3px;border-radius:12px}
+.login {width:min(418px,100%);margin:clamp(46px,10vh,125px) auto;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:white;box-shadow:0 8px 32px #18344208}
+.cover {border-radius:10px;padding:25px;color:#c5dfda;background:#173d42}
+.loginTitle {text-align:center;padding:34px 20px 0}
+.loginTitle h1 {font-size:22px;margin:10px 0 3px}
+#sign {padding:26px 32px 30px;gap:19px}
+#sign input {padding:11px 12px;font-size:15px}
+#sign label {font-size:14px;font-weight:500}
+#sign .primary {font-size:15px;border-radius:6px;margin-top:5px}
+#sign .sub {font-size:12px;text-align:center}
+.passwordField {position:relative}
+#sign #password {padding-right:46px;margin-top:7px}
+#reveal {position:absolute;right:3px;bottom:2px;width:40px;height:42px;border:0;color:var(--muted)}
+#reveal[aria-pressed="false"] .slash {display:none}
+#local .primary {border-radius:6px}
+#local p {line-height:1.8;color:var(--muted)}
+#spaces span {min-width:0}
 .cover h1 {color:white;margin:10px 0}
 .cover .actions {margin-top:20px}
 .cover a {color:white}
@@ -10,8 +22,7 @@ main {padding-bottom:36px}
 .cover .primary {background:white;color:#0e493c;border:0}
 form,#fields,label,.workspace,.stack {display:grid;gap:16px;min-width:0}
 form {border:0;padding:0;white-space:normal}
-#sign {padding:28px}
-form button {border-radius:8px}
+form button {border-radius:6px}
 label {gap:7px}
 input,select {min-width:0;width:100%}
 dialog {width:min(440px,95%)}
@@ -27,3 +38,4 @@ dialog {width:min(440px,95%)}
 .permission b {min-width:52px;color:var(--ink)}
 #current {overflow-wrap:anywhere}
 @media(max-width:780px){.workspace {grid-template-columns:1fr}.cover {padding:18px}.member {gap:7px}.permission {align-items:flex-start;flex-direction:column;gap:5px}}
+@media(max-width:540px){header .wrap {gap:8px}header nav {gap:12px}#sign {padding:24px}}

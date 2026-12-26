@@ -13,7 +13,7 @@
 <body>
 <header><div class="wrap line">
   <a class="brand" href="/"><img src="mark.svg" width="34" alt="">RagDiff</a>
-  <span class="subtitle">RAG 回归评估　v1.0</span>
+  <span class="subtitle">团队工作空间</span>
   <nav><a class="batchLink" href="/swagger-ui/index.html">API 文档 ↗</a><a id="back" href="/" hidden>评估看板</a><button id="logout" hidden>退出登录</button></nav>
 </div></header>
 <main class="wrap">
@@ -24,11 +24,17 @@
     <a class="primary" href="/">返回评估看板</a>
   </section>
   <section id="login" class="login" hidden>
-    <div class="cover"><img src="mark.svg" width="44" alt=""><h1>登录 RagDiff</h1><div>进入团队工作空间，继续评测与回归分析。</div></div>
+    <div class="loginTitle"><img src="mark.svg" width="40" alt=""><h1>登录 RagDiff</h1><div class="sub">使用团队账号进入工作空间</div></div>
     <form id="sign">
       <label>用户名<input id="username" required maxlength="48" autocomplete="username"></label>
-      <label>密码<input id="password" type="password" autocomplete="current-password" required maxlength="128"></label>
-      <button class="primary">登录</button>
+      <div class="passwordField">
+        <label for="password">密码</label>
+        <input id="password" type="password" autocomplete="current-password" required maxlength="128">
+        <button type="button" id="reveal" class="plain" aria-label="显示密码" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg>
+        </button>
+      </div>
+      <button class="primary" type="submit">登录</button>
       <span class="sub">首次部署请使用启动脚本生成的管理员凭据。</span>
     </form>
   </section>

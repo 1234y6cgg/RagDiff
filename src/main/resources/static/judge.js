@@ -42,7 +42,7 @@ function renderJudge() {
   $('judgeDemo').textContent = j?.mode === 'DEMO' ? '返回基础示例' : '查看裁判示例';
   $('judgeStats').replaceChildren();
   if (!j) {
-    $('judgeNote').textContent = '评估回答忠实度、相关性和疑似幻觉。导入文件不会自动调用模型。';
+    $('judgeNote').textContent = '检查忠实度、相关性与幻觉。仅手动运行时调用模型。';
     return;
   }
   const errors = j.analysis ? j.analysis.models.reduce((n,m)=>n+m.baseline.errors+m.candidate.errors,0)

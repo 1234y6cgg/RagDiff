@@ -1,5 +1,4 @@
 #dashboard,.analysis {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-nav a.batchLink {display:inline-flex}
 .analysis {margin:0 0 16px}
 .analysis .box,#dashboard .box {min-width:0}
 .analysis .heading,#dashboard .heading {flex-wrap:wrap;margin-bottom:10px}
@@ -19,7 +18,7 @@ nav a.batchLink {display:inline-flex}
 .blank {padding:65px 15px;text-align:center}
 .disputes {display:flex;flex-wrap:wrap;gap:7px}
 .disputes button {color:#a9462d;background:#fff6ef;border-color:#f3d9c5}
-@media(max-width:1000px){.spend {grid-template-columns:repeat(2,minmax(0,1fr))}header .wrap {flex-wrap:wrap;padding-block:10px}header nav {flex-wrap:wrap}}
+@media(max-width:1000px){.spend {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
   :is(.analysis,#dashboard) thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   :is(.analysis,#dashboard) :is(table,tbody,tr) {display:block}
@@ -29,4 +28,4 @@ nav a.batchLink {display:inline-flex}
   :is(.analysis,#dashboard) td:not(:first-child)::before {content:attr(data-label);color:var(--muted)}
   :is(.analysis,#dashboard) td:first-child a {overflow-wrap:anywhere;max-width:100%}
 }
-@media(max-width:600px){.spend {gap:8px}.spend>div {padding:12px}.spend span {font-size:12px}.analysis .heading {gap:4px}nav a {display:inline-flex}}
+@media(max-width:600px){.spend {gap:8px}.spend>div {padding:12px}.spend span {font-size:12px}.analysis .heading {gap:4px}}

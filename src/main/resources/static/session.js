@@ -41,18 +41,12 @@
   };
   document.addEventListener('DOMContentLoaded',async()=>{
     if(onAccount)return;
-    const bar=document.createElement('div');
-    bar.className='rdSession';
-    document.querySelector('header').after(bar);
-    const wrap=document.createElement('div');wrap.className='wrap';bar.append(wrap);
+    const context=document.getElementById('projectContext');
     try{
       const {team,project,profile}=await ready;
-      const name=document.createElement('span');
-      name.textContent=team&&project?project.workspace+'  /  '+project.name+'　·　'+roles[project.role]:'本机单人模式';
-      wrap.append(name);
-      const docs=document.createElement('a');docs.href='/swagger-ui/index.html';docs.textContent='API 文档 ↗';wrap.append(docs);
-      const account=document.createElement('a');account.href='/account.html';
-      account.textContent=profile?profile.username+' · 切换项目':'团队模式';wrap.append(account);
+      context.textContent=team&&project?project.workspace+' / '+project.name+' · '+roles[project.role]:'本机单人模式';
+      context.title=context.textContent;
+      if(profile)document.getElementById('profileLink').textContent=profile.username+' · 切换项目';
       if(team)document.addEventListener('click',async event=>{
         const link=event.target.closest('a[download]');
         if(!link||!link.getAttribute('href')?.startsWith('/api/'))return;
@@ -63,7 +57,7 @@
         tmp.href=URL.createObjectURL(await response.blob());tmp.download=link.download;tmp.click();
         setTimeout(()=>URL.revokeObjectURL(tmp.href),2000);
       });
-    }catch(e){wrap.textContent=e.message}
+    }catch(e){context.textContent=e.message}
   });
   addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 })();

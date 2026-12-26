@@ -9,7 +9,7 @@
     </parent>
     <groupId>dev.ragdiff</groupId>
     <artifactId>ragdiff</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>RagDiff</name>
     <description>Paired regression testing for retrieval-augmented generation</description>
     <url>https://github.com/1234y6cgg/RagDiff</url>

@@ -238,7 +238,13 @@ for(const id of ['search','status','archive','mode']) $(id).oninput=()=>{
 (async()=>{
   const cfg=await api('/config');
   $('db').textContent=cfg.enabled?'MySQL 已启用':'未配置 MySQL';
-  if(!cfg.enabled)throw Error('请在项目根目录运行 start-history.ps1，或配置 RAGDIFF_DB_URL、RAGDIFF_DB_USER 与 RAGDIFF_DB_PASSWORD 后重启。');
+  if(!cfg.enabled) {
+    $('db').classList.add('offline');
+    $('storageHelp').hidden=false;
+    $('examples').hidden=true;
+    document.querySelector('.cases').hidden=true;
+    return;
+  }
   $('examples').disabled=false;
   await refresh();
 })().catch(problem);

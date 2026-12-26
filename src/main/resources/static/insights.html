@@ -8,14 +8,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="insights.css">
   <script defer src="insights.js"></script>
+  <link rel="stylesheet" href="workspace.css">
+  <script defer src="navigation.js"></script>
   <script src="session.js"></script>
 </head>
-<body>
-<header><div class="wrap line">
-  <a class="brand" href="/"><img src="mark.svg" width="34" alt="">RagDiff</a>
-  <span class="subtitle">RAG 回归评估　v1.0</span>
-  <nav><a class="batchLink" href="/insights.html" aria-current="page">链路诊断</a><a class="batchLink" href="/monitor.html">质量监控</a><a href="/datasets.html">数据集</a><a href="/batch.html">批量评测</a><a class="batchLink" href="/history.html">实验历史</a><a href="/costs.html">评测费用</a><a href="/">评估看板</a></nav>
-</div></header>
+<body class="workspacePage insightsPage">
+<header class="rdTop">
+  <div class="pageTools"></div>
+</header>
 <main class="wrap">
   <div class="line intro">
     <div><div class="line"><h1>链路诊断</h1><span class="chip" id="mode">加载中</span></div>

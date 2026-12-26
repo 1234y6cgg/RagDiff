@@ -44,4 +44,6 @@ docker compose --env-file .env.release -f compose.release.yaml stop
 Remove-Item Env:RAGDIFF_TEST_ADMIN_PASSWORD, Env:COMPOSE_PROJECT_NAME, Env:RAGDIFF_RELEASE_PORT
 ```
 
-完整报告写到 `reports/load-test.json`。CI 用 `--quick` 执行每接口 4 次预热和 20 次请求，只检查可用性。录制演示可在停止测试环境前，安装 Playwright、Chromium 和 sharp 后运行 `node scripts/record-demo.cjs`。只使用模拟数据，录制后检查截图再发布。
+完整报告写到 `reports/load-test.json`。CI 用 `--quick` 执行每接口 4 次预热和 20 次请求，只检查可用性。前端验证可在单人版 8080 启动后运行 `node scripts/ui-smoke.cjs`，默认使用 Playwright 的 Chromium。
+
+重新录制截图和演示时，请在**另一个空白团队环境**中使用端口 18091，设置测试管理员变量后直接运行 `node scripts/record-demo.cjs`。本脚本要求只有默认项目，会写入模拟实验和题集、取消并补跑一个演示批次、覆盖 docs 下的演示图。请勿与上述权限验收环境混用。需要 Playwright、Chromium 和 sharp。只使用模拟数据，录制后检查截图再发布。

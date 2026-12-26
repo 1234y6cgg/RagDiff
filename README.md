@@ -6,17 +6,28 @@
 
 **改了检索策略，哪些问题反而答错了？**
 
-RagDiff 可从文档生成问答，经过人工标注后发布评测版本。它也支持直接读取已有题集，并发请求两个 RAG 接口，按题配对后比较检索、答案、引用、拒答和耗时。可选的大模型裁判会把回答拆成断言，逐条核对生成时使用的文档。可以在浏览器复核，也可以在 CI 中通过退出码拦截退化。
+用同一套问题并发评测两版 RAG，比较检索、答案、引用和耗时。点击退化样本，沿 Trace 追踪丢失的证据，再用质量门禁拦截回归。内置 18 道模拟题，无需模型密钥即可运行。
 
-**v1.0.0** · Java 17 · Spring Boot 3 · MySQL 8.4 · Redis 7 · JWT / RBAC · OpenAPI
+**v1.0.1** · Java 17 · Spring Boot 3 · MySQL 8.4 · Redis 7 · JWT / RBAC · OpenAPI
 
 [English](docs/README.en.md) · [团队部署与 API](docs/team.md) · [单人快速运行](#快速运行) · [压测报告](docs/performance.md) · [版本说明](CHANGELOG.md)
 
-![实机录制的模拟回归，从双接口评测、逐题诊断到门禁拦截](docs/demo.gif)
+![v1.0.1 评估看板](docs/dashboard.png)
+
+**看一次回归**　示例中回答 F1 从 63.2% 升到 90.0%，仍有 3 道题退化。点击「3 退化」可筛出 Q02、Q07 和 Q09，逐题核对答案与文档排名。
+
+![实机演示，从筛选退化样本、运行批次到链路诊断和门禁拦截](docs/demo.gif)
+
+<details>
+<summary>查看手机布局</summary>
+
+<img src="docs/mobile.png" alt="手机端评估看板" width="320">
+
+</details>
 
 ## 跑一次回归
 
-从 [GitHub Releases](https://github.com/1234y6cgg/RagDiff/releases/latest) 下载可执行 JAR，使用 JDK 17 运行 `java -jar ragdiff-1.0.0.jar`。打开[本机评测台](http://127.0.0.1:8080/)，无需准备模型密钥。需要团队版或自行构建时，下载源码包，进入解压后的项目目录。
+从 [GitHub Releases](https://github.com/1234y6cgg/RagDiff/releases/latest) 下载可执行 JAR，使用 JDK 17 运行 `java -jar ragdiff-1.0.1.jar`。打开[本机评测台](http://127.0.0.1:8080/)，无需准备模型密钥。需要团队版或自行构建时，下载源码包，进入解压后的项目目录。
 
 | 目标 | 运行方式 | 打开 |
 | --- | --- | --- |
@@ -61,7 +72,7 @@ java -jar target/ragdiff.jar insights target/trace-batch.json target/insights.js
 
 ## v0.8 自动化回归与质量监控
 
-![RagDiff v0.8 本机模拟回归与质量门禁](docs/monitor.png)
+![RagDiff 本机模拟回归与质量门禁](docs/monitor.png)
 
 打开[质量监控](http://127.0.0.1:8080/monitor.html)，点击「试跑示例」。18 道本机模拟题的候选召回率约为 89.29%，严格门禁会拦截这次运行。普通 JAR 即可体验，无需外部接口。
 
@@ -79,7 +90,7 @@ java -jar target/ragdiff.jar gate examples/regression-policy.json target/batch.j
 
 ## v0.7 从文档到可复用的回归题集
 
-![RagDiff v0.7 数据集管理与难度分布](docs/datasets.png)
+![RagDiff 数据集管理与难度分布](docs/datasets.png)
 
 启动后进入[评测数据集](http://127.0.0.1:8080/datasets.html)，点击「载入演示数据」。本机规则会从[模拟客服手册](src/main/resources/dataset-demo.md)生成 12 道题。选择一道困难题，核对高亮原文、修订答案并通过审核。发布 v1 后可以下载标准题集，或直接带入批量评测。
 
@@ -92,7 +103,7 @@ java -jar target/ragdiff.jar gate examples/regression-policy.json target/batch.j
 
 ## v0.6 多模型裁判与评测费用
 
-![RagDiff v0.6 多模型裁判、Token 用量与费用示例](docs/costs.png)
+![RagDiff 多模型裁判、Token 用量与费用示例](docs/costs.png)
 
 一个裁判发现回答里有未经证实的承诺，另一个只检查了正确的部分。怎么找到这些分歧？要为交叉评审多花多少钱？
 
@@ -106,7 +117,7 @@ java -jar target/ragdiff.jar gate examples/regression-policy.json target/batch.j
 
 ## v0.5 异步任务队列与失败补跑
 
-![RagDiff v0.5 批次列表与补跑结果，使用本机模拟服务](docs/queue.png)
+![RagDiff 批次列表与补跑结果，使用本机模拟服务](docs/queue.png)
 
 一次评测要调两版 RAG，有时还要分别调用裁判。如果只失败了一次，怎样避免重新请求所有接口？RagDiff 把每道题、每一侧的调用和评审分开保存。Redis 按提交顺序调度，MySQL 负责恢复进度和保存报告。
 
@@ -116,7 +127,7 @@ java -jar target/ragdiff.jar gate examples/regression-policy.json target/batch.j
 .\start-queue.ps1
 ```
 
-进入[批量评测](http://127.0.0.1:8080/batch.html)，把并发调到 1，点击「加入队列」。试着取消正在运行的演示，再点「补跑失败和未完成项」。上图中，36 次请求已有 4 次成功，补跑只需再执行 32 次。
+进入[批量评测](http://127.0.0.1:8080/batch.html)，把并发调到 1，点击「加入队列」。试着取消正在运行的演示，再点「补跑失败和未完成项」。补跑会复用已成功的请求，实际复用数量取决于取消时的进度。
 
 - 服务重启后，过期任务会从最后一次写入的步骤继续。手动补跑会生成新 ID，保留原始记录。仅质量分数不达标时不会补跑。
 - 提交接口支持 `Idempotency-Key`。停机时已发出但尚未落库的请求仍可能重发，收费接口需留意这一点。
@@ -126,7 +137,7 @@ java -jar target/ragdiff.jar gate examples/regression-policy.json target/batch.j
 
 ## v0.4 实验历史与跨版本对比
 
-![RagDiff v0.4 实验历史与趋势，使用六次模拟评测](docs/history.png)
+![RagDiff 实验历史与趋势，使用六次模拟评测](docs/history.png)
 
 构建后，Windows 用户可以运行 `.\start-history.ps1` 启动独立的 MySQL 8.4 容器和评测应用。打开[实验历史](http://127.0.0.1:8080/history.html)，点击「生成模拟实验」，依次勾选方案 1 和方案 6。点击「对比实验」可查看指标变化与退化题，再点问题展开两次回答、检索排名和引用。
 

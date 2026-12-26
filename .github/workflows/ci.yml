@@ -54,6 +54,19 @@ jobs:
         run: |
           sh mvnw -B -ntp clean verify
           node scripts/recovery-smoke.cjs
+      - name: Check dashboard interactions and responsive layouts
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+          RAGDIFF_UI_PORT: "18092"
+        run: |
+          set -euo pipefail
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          java -jar target/ragdiff.jar --server.port=18092 > target/ui.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:18092/api/auth/status
+          node scripts/ui-smoke.cjs
       - name: Check the example quality gate
         run: java -jar target/ragdiff.jar eval examples/demo.json target/report.json
       - name: Run the full HTTP batch against local fixtures

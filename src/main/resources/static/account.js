@@ -24,8 +24,13 @@ function modal(title,fields,action){
   $('modal').showModal();
 }
 $('cancel').onclick=()=>$('modal').close();
+function revealPassword(visible) {
+  $('password').type = visible ? 'text' : 'password';
+  $('reveal').setAttribute('aria-pressed',String(visible));
+}
+$('reveal').onclick=()=>revealPassword($('password').type==='password');
 $('sign').onsubmit=async e=>{
-  e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;
+  e.preventDefault();revealPassword(false);const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
   try{
     const value=await request('login','POST',{username:$('username').value.trim(),password:$('password').value});
     session.clear();session.set('token',value.token);location.replace('/account.html');

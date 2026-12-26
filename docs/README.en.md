@@ -4,7 +4,11 @@
 
 A local regression dashboard and CLI for retrieval-augmented generation. Compare two runs on the same questions, inspect regressions, and enforce quality thresholds in CI. The dashboard is in Chinese.
 
-## v1.0 · Team deployment
+## v1.0.1 · Dashboard and team deployment
+
+![Dashboard with paired results](dashboard.png)
+
+Select the three regressions in the demo to inspect Q02, Q07 and Q09. The new sidebar becomes a menu on [small screens](mobile.png).
 
 With JDK 17 and Docker Compose v2, run `.\release.ps1` on Windows or `sh release.sh` with OpenSSL on Linux/macOS. Sign in at [the account page](http://127.0.0.1:18090/account.html) as `admin` with the generated `RAGDIFF_ADMIN_PASSWORD` from `.env.release`. Change it after login. Keep this file private.
 
@@ -78,7 +82,7 @@ Faithfulness measures the fraction of supported claims. Relevance is independent
 
 [中文](../README.md) · [Input](../examples/demo.json) · [Report](demo-report.json)
 
-![Paired retrieval and answer comparison](dashboard.png)
+![Inspecting a single regression](detail.png)
 
 ## Run
 
