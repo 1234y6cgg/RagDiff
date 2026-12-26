@@ -1,0 +1,80 @@
+name: ragdiff-team
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ragdiff
+      MYSQL_USER: ragdiff
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run the release script first}
+      MYSQL_PASSWORD: ${RAGDIFF_DB_PASSWORD:?Database password required}
+    volumes:
+      - database:/var/lib/mysql
+    command: ["--character-set-server=utf8mb4","--collation-server=utf8mb4_0900_ai_ci"]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u ragdiff ragdiff -e 'SELECT 1' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 50
+    restart: unless-stopped
+  redis:
+    image: redis:7.4.5-alpine
+    environment:
+      REDIS_PASSWORD: ${RAGDIFF_REDIS_PASSWORD:?Redis password required}
+    command: ["sh","-ec",'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"']
+    volumes:
+      - queue:/data
+    healthcheck:
+      test: ["CMD-SHELL",'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 3s
+      timeout: 3s
+      retries: 25
+    restart: unless-stopped
+  app:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${RAGDIFF_RELEASE_PORT:-18090}:8080"
+    environment:
+      RAGDIFF_AUTH: team
+      RAGDIFF_DB_URL: "jdbc:mysql://mysql:3306/ragdiff?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC"
+      RAGDIFF_DB_PASSWORD: ${RAGDIFF_DB_PASSWORD}
+      RAGDIFF_REDIS_HOST: redis
+      RAGDIFF_REDIS_PASSWORD: ${RAGDIFF_REDIS_PASSWORD}
+      RAGDIFF_JWT_SECRET: ${RAGDIFF_JWT_SECRET:?Signing secret required}
+      RAGDIFF_ADMIN_PASSWORD: ${RAGDIFF_ADMIN_PASSWORD:?Initial password required}
+      RAGDIFF_BASELINE_URL: ${RAGDIFF_BASELINE_URL:-}
+      RAGDIFF_BASELINE_API_KEY: ${RAGDIFF_BASELINE_API_KEY:-}
+      RAGDIFF_CANDIDATE_URL: ${RAGDIFF_CANDIDATE_URL:-}
+      RAGDIFF_CANDIDATE_API_KEY: ${RAGDIFF_CANDIDATE_API_KEY:-}
+      RAGDIFF_JUDGE_URL: ${RAGDIFF_JUDGE_URL:-}
+      RAGDIFF_JUDGE_MODEL: ${RAGDIFF_JUDGE_MODEL:-}
+      RAGDIFF_JUDGE_API_KEY: ${RAGDIFF_JUDGE_API_KEY:-}
+      RAGDIFF_JUDGES: ${RAGDIFF_JUDGES:-}
+      RAGDIFF_GENERATOR_URL: ${RAGDIFF_GENERATOR_URL:-}
+      RAGDIFF_GENERATOR_MODEL: ${RAGDIFF_GENERATOR_MODEL:-}
+      RAGDIFF_GENERATOR_API_KEY: ${RAGDIFF_GENERATOR_API_KEY:-}
+      RAGDIFF_ANALYST_URL: ${RAGDIFF_ANALYST_URL:-}
+      RAGDIFF_ANALYST_MODEL: ${RAGDIFF_ANALYST_MODEL:-}
+      RAGDIFF_ANALYST_API_KEY: ${RAGDIFF_ANALYST_API_KEY:-}
+      RAGDIFF_WEBHOOK_URL: ${RAGDIFF_WEBHOOK_URL:-}
+      RAGDIFF_WEBHOOK_SECRET: ${RAGDIFF_WEBHOOK_SECRET:-}
+    mem_limit: 1g
+    cpus: 2
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=128m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD","curl","-fsS","http://127.0.0.1:8080/api/auth/status"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+    restart: unless-stopped
+volumes:
+  database:
+  queue:

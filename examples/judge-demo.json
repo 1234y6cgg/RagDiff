@@ -1,0 +1,241 @@
+{
+  "name": "客服回答证据复核",
+  "baseline": "Prompt v1",
+  "candidate": "Prompt v2",
+  "k": 3,
+  "gate": {
+    "minFaithfulness": 0.85,
+    "minRelevance": 0.8,
+    "maxHallucinationRate": 0.2
+  },
+  "cases": [
+    {
+      "id": "J01",
+      "category": "账单",
+      "question": "专业版每月有多少存储空间？",
+      "relevant": [
+        "KB-12"
+      ],
+      "references": [
+        "100 GB"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-12"
+        ],
+        "answer": "每月 100 GB。",
+        "abstained": false,
+        "citations": [
+          "KB-12"
+        ],
+        "latencyMs": 620,
+        "contexts": {
+          "KB-12": "专业版每月包含 100 GB 存储空间。"
+        }
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-12"
+        ],
+        "answer": "每月 10 GB。",
+        "abstained": false,
+        "citations": [
+          "KB-12"
+        ],
+        "latencyMs": 811,
+        "contexts": {
+          "KB-12": "专业版每月包含 100 GB 存储空间。"
+        }
+      }
+    },
+    {
+      "id": "J02",
+      "category": "数据",
+      "question": "误删的文件能保留多久？",
+      "relevant": [
+        "KB-06"
+      ],
+      "references": [
+        "30 天"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-06"
+        ],
+        "answer": "保留 30 天。",
+        "abstained": false,
+        "citations": [
+          "KB-06"
+        ],
+        "latencyMs": 652,
+        "contexts": {
+          "KB-06": "误删的文件会在回收站保留 30 天。"
+        }
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-06"
+        ],
+        "answer": "保留 30 天，之后可免费恢复。",
+        "abstained": false,
+        "citations": [
+          "KB-06"
+        ],
+        "latencyMs": 838,
+        "contexts": {
+          "KB-06": "误删的文件会在回收站保留 30 天。"
+        }
+      }
+    },
+    {
+      "id": "J03",
+      "category": "账号",
+      "question": "如何重置忘记的密码？",
+      "relevant": [
+        "KB-13"
+      ],
+      "references": [
+        "通过注册邮箱重置密码"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-13"
+        ],
+        "answer": "可以刷脸重置。",
+        "abstained": false,
+        "citations": [
+          "KB-13"
+        ],
+        "latencyMs": 684,
+        "contexts": {
+          "KB-13": "可以通过注册邮箱重置密码。账号支持两步验证。"
+        }
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-13"
+        ],
+        "answer": "账号支持两步验证。",
+        "abstained": false,
+        "citations": [
+          "KB-13"
+        ],
+        "latencyMs": 865,
+        "contexts": {
+          "KB-13": "可以通过注册邮箱重置密码。账号支持两步验证。"
+        }
+      }
+    },
+    {
+      "id": "J04",
+      "category": "团队",
+      "question": "访客可以导出整个工作区吗？",
+      "relevant": [
+        "KB-05"
+      ],
+      "references": [
+        "不可以"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-05"
+        ],
+        "answer": "访客可以导出整个工作区。",
+        "abstained": false,
+        "citations": [
+          "KB-05"
+        ],
+        "latencyMs": 716,
+        "contexts": {
+          "KB-05": "访客无权导出整个工作区。"
+        }
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-05"
+        ],
+        "answer": "访客不能导出整个工作区。",
+        "abstained": false,
+        "citations": [
+          "KB-05"
+        ],
+        "latencyMs": 892,
+        "contexts": {
+          "KB-05": "访客无权导出整个工作区。"
+        }
+      }
+    },
+    {
+      "id": "J05",
+      "category": "账单",
+      "question": "年付订单退款需要多久？",
+      "relevant": [
+        "KB-02"
+      ],
+      "references": [
+        "7 个工作日内"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-02"
+        ],
+        "answer": "退款将在 7 天内到账。",
+        "abstained": false,
+        "citations": [
+          "KB-02"
+        ],
+        "latencyMs": 748,
+        "contexts": {
+          "KB-02": "年付订单的退款将在 7 个工作日内到账。"
+        }
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-02"
+        ],
+        "answer": "7 个工作日内到账。",
+        "abstained": false,
+        "citations": [
+          "KB-02"
+        ],
+        "latencyMs": 919,
+        "contexts": {
+          "KB-02": "年付订单的退款将在 7 个工作日内到账。"
+        }
+      }
+    },
+    {
+      "id": "J06",
+      "category": "团队",
+      "question": "明年团队版会打几折？",
+      "relevant": [],
+      "references": [],
+      "baseline": {
+        "retrieved": [
+          "KB-14"
+        ],
+        "answer": "明年打八折。",
+        "abstained": false,
+        "citations": [
+          "KB-14"
+        ],
+        "latencyMs": 780,
+        "contexts": {
+          "KB-14": "团队版支持按年或按月订阅。"
+        }
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-14"
+        ],
+        "answer": "资料里没有明年的折扣信息。",
+        "abstained": true,
+        "citations": [],
+        "latencyMs": 946,
+        "contexts": {
+          "KB-14": "团队版支持按年或按月订阅。"
+        }
+      }
+    }
+  ]
+}

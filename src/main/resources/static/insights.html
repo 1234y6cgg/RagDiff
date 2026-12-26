@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>链路诊断 · RagDiff</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="insights.css">
+  <script defer src="insights.js"></script>
+  <script src="session.js"></script>
+</head>
+<body>
+<header><div class="wrap line">
+  <a class="brand" href="/"><img src="mark.svg" width="34" alt="">RagDiff</a>
+  <span class="subtitle">RAG 回归评估　v1.0</span>
+  <nav><a class="batchLink" href="/insights.html" aria-current="page">链路诊断</a><a class="batchLink" href="/monitor.html">质量监控</a><a href="/datasets.html">数据集</a><a href="/batch.html">批量评测</a><a class="batchLink" href="/history.html">实验历史</a><a href="/costs.html">评测费用</a><a href="/">评估看板</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><div class="line"><h1>链路诊断</h1><span class="chip" id="mode">加载中</span></div>
+      <div class="meta" id="title">正在读取评测记录…</div></div>
+    <div class="actions"><a class="link" href="/history.html">切换实验 ↗</a><button disabled id="download">导出 JSON ↓</button><button disabled id="report" class="primary">质量报告与建议</button></div>
+  </div>
+  <div role="alert" id="error" hidden></div>
+  <div id="content" hidden>
+    <section id="summary" aria-label="批次概览"></section>
+    <div class="workspace">
+      <div class="stack">
+        <section class="box">
+          <div class="line heading"><h2>问题聚类</h2><button id="reset" class="link">全部问题</button></div>
+          <div id="groups"></div>
+        </section>
+        <section class="box">
+          <div class="line heading"><h2>样本列表 <small id="count"></small></h2><label class="sub"><input id="all" type="checkbox"> 含正常样本</label></div>
+          <input id="search" type="search" placeholder="搜索问题、编号或 Trace ID" aria-label="搜索样本">
+          <div id="samples"></div>
+        </section>
+      </div>
+      <section class="box" id="detail"></section>
+    </div>
+    <footer>诊断仅提供排查线索，不改变原始评分和门禁结果。<a class="link" href="/batch.html">前往批量评测 ↗</a></footer>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <div class="line heading"><h2 id="heading">质量报告与优化建议</h2><button class="plain" id="close">关闭</button></div>
+  <div id="brief"></div>
+  <div id="ai"></div>
+  <div id="plans"></div>
+  <div class="actions"><button id="exportText">导出文本报告 ↓</button><button id="generate" class="primary">生成模型报告</button></div>
+  <p class="sub" id="notice"></p><div role="alert" id="failure" class="down"></div>
+</dialog>
+</body>
+</html>

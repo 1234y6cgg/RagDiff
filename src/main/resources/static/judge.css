@@ -1,0 +1,31 @@
+.judge {margin-bottom:16px; padding:18px 24px; border-left:4px solid #0c9872}
+.judgeHead {justify-content:space-between; flex-wrap:wrap}
+.judgeHead>div {min-width:0}
+#judgeMode {white-space:normal; overflow-wrap:anywhere}
+#judgeNote {margin-top:5px}
+#judgeStats:not(:empty) {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
+#judgeStats button {display:grid; grid-template-columns:1fr auto; gap:3px; text-align:left; background:#f4f9f7; border-color:transparent; padding:12px 16px}
+#judgeStats button:hover {border-color:var(--green)}
+#judgeStats button:last-child {background:#fff4ee; color:#a9462d}
+#judgeStats strong {font-size:27px; grid-area:1/2/3/3}
+#judgeStats .sub {font-weight:400; font-size:12px}
+.judgeHead .actions {gap:8px}
+#judgeHelp {border:0}
+.claim {padding:12px; border:1px solid var(--border); background:white; border-radius:9px; margin:8px 0; font-size:13px}
+.claim p {margin:6px 0 0; color:var(--muted)}
+blockquote {margin:10px 0; padding-left:10px; border-left:3px solid #9ec7ba; white-space:pre-wrap}
+summary {cursor:pointer; color:var(--green)}
+details {margin-top:14px}
+pre {white-space:pre-wrap; padding:14px; background:var(--bg); border-radius:8px}
+@media(max-width:900px){
+  #judgeStats button {display:flex; flex-direction:column; align-items:start; padding:10px}
+  #judgeStats:not(:empty) {gap:6px}
+  .judge {padding:14px}
+}
+@media(max-width:580px){
+  #judgeStats:not(:empty) {grid-template-columns:1fr}
+  #judgeStats button {display:grid; padding:8px 12px}
+  #judgeStats strong {font-size:23px}
+  .judgeHead button {font-size:12px; padding:7px}
+  .judgeHead h2 {white-space:nowrap}
+}

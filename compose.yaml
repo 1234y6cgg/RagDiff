@@ -1,0 +1,37 @@
+name: ragdiff
+services:
+  redis:
+    image: redis:7.4.5-alpine
+    profiles: ["queue"]
+    environment:
+      REDIS_PASSWORD: ${RAGDIFF_REDIS_PASSWORD:-}
+    command: ["sh", "-ec", 'test -n "$$REDIS_PASSWORD" && exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"']
+    ports:
+      - "127.0.0.1:${RAGDIFF_REDIS_PORT:-16389}:6379"
+    volumes:
+      - pending:/data
+    healthcheck:
+      test: ["CMD-SHELL", 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Generate a root password first}
+      MYSQL_DATABASE: ragdiff
+      MYSQL_USER: ragdiff
+      MYSQL_PASSWORD: ${RAGDIFF_DB_PASSWORD:?Generate a database password first}
+    ports:
+      - "127.0.0.1:${RAGDIFF_DB_PORT:-13316}:3306"
+    volumes:
+      - history:/var/lib/mysql
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u ragdiff ragdiff -e 'SELECT 1' >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+volumes:
+  history:
+  pending:

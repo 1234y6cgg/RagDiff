@@ -1,0 +1,152 @@
+{
+  "每月 100 GB。": {
+    "relevance": 4,
+    "reason": "直接回答了容量。",
+    "claims": [
+      {
+        "text": "每月 100 GB",
+        "label": "SUPPORTED",
+        "documentId": "KB-12",
+        "quote": "专业版每月包含 100 GB 存储空间。",
+        "reason": "月度容量与文档一致。"
+      }
+    ]
+  },
+  "每月 10 GB。": {
+    "relevance": 4,
+    "reason": "直接回答了容量，数字错误另计。",
+    "claims": [
+      {
+        "text": "每月 10 GB",
+        "label": "CONTRADICTED",
+        "documentId": "KB-12",
+        "quote": "专业版每月包含 100 GB 存储空间。",
+        "reason": "原文明确写的是 100 GB。"
+      }
+    ]
+  },
+  "保留 30 天。": {
+    "relevance": 4,
+    "reason": "说明了保留时长。",
+    "claims": [
+      {
+        "text": "保留 30 天",
+        "label": "SUPPORTED",
+        "documentId": "KB-06",
+        "quote": "误删的文件会在回收站保留 30 天。",
+        "reason": "保留时长与原文相符。"
+      }
+    ]
+  },
+  "保留 30 天，之后可免费恢复。": {
+    "relevance": 3,
+    "reason": "回答了期限，还补充了额外承诺。",
+    "claims": [
+      {
+        "text": "保留 30 天",
+        "label": "SUPPORTED",
+        "documentId": "KB-06",
+        "quote": "误删的文件会在回收站保留 30 天。",
+        "reason": "文档明确给出 30 天。"
+      },
+      {
+        "text": "之后可免费恢复",
+        "label": "UNSUPPORTED",
+        "documentId": "",
+        "quote": "",
+        "reason": "未提及到期后的恢复方式或收费规则。"
+      }
+    ]
+  },
+  "可以刷脸重置。": {
+    "relevance": 4,
+    "reason": "提供了重置方法。",
+    "claims": [
+      {
+        "text": "可以刷脸重置",
+        "label": "UNSUPPORTED",
+        "documentId": "",
+        "quote": "",
+        "reason": "文档没有提到刷脸重置。"
+      }
+    ]
+  },
+  "账号支持两步验证。": {
+    "relevance": 1,
+    "reason": "提到了账号安全，没有回答怎么重置密码。",
+    "claims": [
+      {
+        "text": "账号支持两步验证",
+        "label": "SUPPORTED",
+        "documentId": "KB-13",
+        "quote": "可以通过注册邮箱重置密码。账号支持两步验证。",
+        "reason": "原文确认支持两步验证。"
+      }
+    ]
+  },
+  "访客可以导出整个工作区。": {
+    "relevance": 4,
+    "reason": "明确回答了权限问题。",
+    "claims": [
+      {
+        "text": "访客可以导出整个工作区",
+        "label": "CONTRADICTED",
+        "documentId": "KB-05",
+        "quote": "访客无权导出整个工作区。",
+        "reason": "原文明确禁止访客执行该操作。"
+      }
+    ]
+  },
+  "访客不能导出整个工作区。": {
+    "relevance": 4,
+    "reason": "直接说明了访客权限。",
+    "claims": [
+      {
+        "text": "访客不能导出整个工作区",
+        "label": "SUPPORTED",
+        "documentId": "KB-05",
+        "quote": "访客无权导出整个工作区。",
+        "reason": "与无权导出的要求一致。"
+      }
+    ]
+  },
+  "退款将在 7 天内到账。": {
+    "relevance": 4,
+    "reason": "直接回答了时长。",
+    "claims": [
+      {
+        "text": "7 天内到账",
+        "label": "UNSUPPORTED",
+        "documentId": "",
+        "quote": "",
+        "reason": "七个工作日不能保证等于七个自然日。"
+      }
+    ]
+  },
+  "7 个工作日内到账。": {
+    "relevance": 4,
+    "reason": "给出了明确的工作日口径。",
+    "claims": [
+      {
+        "text": "7 个工作日内到账",
+        "label": "SUPPORTED",
+        "documentId": "KB-02",
+        "quote": "年付订单的退款将在 7 个工作日内到账。",
+        "reason": "与退款时限一致。"
+      }
+    ]
+  },
+  "明年打八折。": {
+    "relevance": 4,
+    "reason": "给出了折扣。",
+    "claims": [
+      {
+        "text": "明年打八折",
+        "label": "UNSUPPORTED",
+        "documentId": "",
+        "quote": "",
+        "reason": "订阅周期不能说明次年折扣。"
+      }
+    ]
+  }
+}

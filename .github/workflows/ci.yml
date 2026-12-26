@@ -1,0 +1,112 @@
+name: RagDiff CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      redis:
+        image: redis:7.4.5-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=3s --health-timeout=3s --health-retries=15
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: ragdiff_test
+          MYSQL_USER: ragdiff
+          MYSQL_PASSWORD: local_ci_only
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=5s --health-retries=24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run tests and package
+        env:
+          RAGDIFF_TEST_DB_URL: "jdbc:mysql://127.0.0.1:3306/ragdiff_test?sslMode=DISABLED&allowPublicKeyRetrieval=true"
+          RAGDIFF_TEST_DB_PASSWORD: local_ci_only
+          RAGDIFF_TEST_REDIS_PORT: "6379"
+        run: |
+          sh mvnw -B -ntp clean verify
+          node scripts/recovery-smoke.cjs
+      - name: Check the example quality gate
+        run: java -jar target/ragdiff.jar eval examples/demo.json target/report.json
+      - name: Run the full HTTP batch against local fixtures
+        run: java -jar target/ragdiff.jar batch-demo target/batch.json
+      - name: Enforce the regression policy
+        if: always() && hashFiles('target/batch.json') != ''
+        run: java -jar target/ragdiff.jar gate examples/regression-policy.json target/batch.json target/decision.json
+      - name: Analyze example traces and bad cases
+        if: always() && hashFiles('target/batch.json') != ''
+        run: java -jar target/ragdiff.jar insights target/batch.json target/insights.json
+      - name: Exercise isolated team stack
+        env:
+          COMPOSE_PROJECT_NAME: ragdiff-qa-v1
+          RAGDIFF_RELEASE_PORT: "18091"
+        run: |
+          sh release.sh --use-jar
+          set -a
+          . ./.env.release
+          set +a
+          export RAGDIFF_TEST_ADMIN_PASSWORD="$RAGDIFF_ADMIN_PASSWORD"
+          node scripts/team-smoke.cjs
+          node scripts/load-test.cjs --quick
+      - name: Prepare verified distribution
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          version=$(python3 -c "import xml.etree.ElementTree as ET; print(ET.parse('pom.xml').findtext('{*}version'))")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jar tf target/ragdiff.jar > target/entries.txt
+          grep -E '(^|/)META-INF/LICENSE$' target/entries.txt
+          grep -E '(^|/)META-INF/THIRD_PARTY.md$' target/entries.txt
+          mkdir dist
+          cp target/ragdiff.jar "dist/ragdiff-$version.jar"
+          git archive --format=zip --prefix="ragdiff-$version/" -o "dist/ragdiff-$version-source.zip" HEAD
+          cd dist
+          sha256sum *.jar *.zip > "SHA256SUMS-$version.txt"
+          sha256sum -c "SHA256SUMS-$version.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: ragdiff-distribution
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+      - name: Preserve the report even on a gate failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: example-report
+          path: |
+            target/report.json
+            target/batch.json
+            target/decision.json
+            target/insights.json
+            reports/load-test.json
+          if-no-files-found: ignore

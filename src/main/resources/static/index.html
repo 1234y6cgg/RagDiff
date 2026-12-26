@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RagDiff · RAG 回归评估</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="mark.svg">
+  <script defer src="app.js"></script>
+  <script defer src="analytics.js"></script>
+  <script defer src="judge.js"></script>
+  <link rel="stylesheet" href="analytics.css">
+  <link rel="stylesheet" href="judge.css">
+  <script src="session.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap line">
+    <a class="brand" href="/"><img src="mark.svg" alt="" width="34">RagDiff</a>
+    <span class="subtitle">RAG 回归评估　v1.0</span>
+    <nav><a class="batchLink" href="/insights.html">链路诊断</a><a class="batchLink" href="/monitor.html">质量监控</a><a class="batchLink" href="/datasets.html">数据集</a>
+      <a class="batchLink" href="/costs.html">评测费用</a>
+      <a class="batchLink" href="/history.html">实验历史</a>
+      <a class="batchLink" href="/batch.html">批量评测</a>
+      <button id="help" class="plain">指标说明</button>
+      <a href="/examples/demo.json" download="ragdiff-demo.json">下载示例</a>
+      <button class="primary" id="import"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5"/></svg>导入 JSON</button>
+      <input type="file" accept=".json" id="file" hidden>
+    </nav>
+  </div>
+</header>
+<div class="wrap" id="error" role="alert" hidden></div>
+<main class="wrap" hidden>
+  <a class="link" id="backToBatch" hidden></a>
+  <div class="line intro">
+    <div>
+      <div class="line"><h1 id="title"></h1><span id="source" class="chip"></span></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="actions">
+      <form id="cutoff"><label for="k">Top K</label><input id="k" type="number" min="1" max="100" required>
+        <button>重算</button></form>
+      <button id="saveHistory" hidden>保存到历史</button>
+      <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>导出报告</button>
+    </div>
+  </div>
+  <section class="box judge" aria-label="大模型裁判">
+    <div class="line judgeHead">
+      <div><div class="line"><h2>大模型裁判</h2><span id="judgeMode" class="chip"></span></div>
+        <div class="sub" id="judgeNote" aria-live="polite"></div>
+      </div>
+      <div class="actions">
+        <button id="judgeHelp">接入说明</button>
+        <button id="judgeDemo">查看裁判示例</button>
+        <button class="primary" id="judgeRun">运行裁判</button>
+      </div>
+    </div>
+    <div id="judgeStats"></div>
+  </section>
+  <div class="analysis" id="analysis" hidden></div>
+  <section id="summary"></section>
+  <div class="panels">
+    <section class="box">
+      <div class="line heading"><h2>指标对比</h2><div id="legend"></div></div>
+      <div id="bars"></div>
+      <button class="link" id="allMetrics">查看全部指标与置信区间 →</button>
+    </section>
+    <section class="box">
+      <div class="line heading"><h2>逐题变化</h2><select id="metric" aria-label="对比指标"></select></div>
+      <div class="line" id="totals"></div>
+      <div id="strip"></div>
+      <div class="matrix" id="matrix"></div>
+      <div class="sub" id="hint"></div>
+    </section>
+  </div>
+  <section class="box" id="byLevel" hidden style="margin-bottom:16px"></section>
+  <section class="box cases">
+    <div class="line heading">
+      <h2>样本明细 <small id="count"></small></h2>
+      <div class="actions">
+        <input type="search" id="query" placeholder="搜索问题或 ID" aria-label="搜索问题或 ID">
+        <select id="signal" aria-label="候选版本复核提示"></select>
+        <select id="difficulty" aria-label="难度" hidden></select>
+        <select id="category" aria-label="分类"></select>
+        <select id="state" aria-label="变化状态">
+          <option value="">全部变化</option><option>退化</option><option>提升</option><option>持平</option><option>不适用</option>
+        </select>
+      </div>
+    </div>
+    <div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+    <div id="pager"></div>
+  </section>
+  <footer>RagDiff · 本地评估<span>仅比较输入的运行记录，调整 K 只重算检索指标</span></footer>
+</main>
+<dialog aria-labelledby="dialogTitle">
+  <div class="line heading"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div>
+  <div id="details"></div>
+</dialog>
+</body>
+</html>

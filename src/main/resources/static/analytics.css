@@ -1,0 +1,32 @@
+#dashboard,.analysis {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+nav a.batchLink {display:inline-flex}
+.analysis {margin:0 0 16px}
+.analysis .box,#dashboard .box {min-width:0}
+.analysis .heading,#dashboard .heading {flex-wrap:wrap;margin-bottom:10px}
+.analysis :is(td,th),#dashboard :is(td,th) {padding:13px 12px}
+.analysis td:first-child,#dashboard td:first-child {max-width:240px;overflow-wrap:anywhere;white-space:normal}
+.analysis p,#dashboard p {line-height:1.7}
+.spend {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:13px}
+.spend>div {background:white;padding:20px 22px;border:1px solid var(--border);border-radius:14px;color:var(--ink)}
+.spend span {color:var(--muted)}
+.spend>div:first-child {color:white;background:linear-gradient(125deg,#123f38,#116951);border-color:transparent}
+.spend>div:first-child span {color:#d1f2e6}
+.spend strong {display:block;font-size:clamp(21px,2.2vw,31px);margin:6px 0;letter-spacing:-.6px;overflow-wrap:anywhere}
+.share {display:flex;align-items:center;gap:10px;font-size:12px}
+.share i {display:block;background:#e3ede9;height:8px;width:105px;border-radius:8px}
+.share i i {background:#109471}
+.notice {margin:0;padding:10px 16px;color:#9c4a20;background:#fff3e6;border-radius:9px;font-size:13px}
+.blank {padding:65px 15px;text-align:center}
+.disputes {display:flex;flex-wrap:wrap;gap:7px}
+.disputes button {color:#a9462d;background:#fff6ef;border-color:#f3d9c5}
+@media(max-width:1000px){.spend {grid-template-columns:repeat(2,minmax(0,1fr))}header .wrap {flex-wrap:wrap;padding-block:10px}header nav {flex-wrap:wrap}}
+@media(max-width:600px){
+  :is(.analysis,#dashboard) thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  :is(.analysis,#dashboard) :is(table,tbody,tr) {display:block}
+  :is(.analysis,#dashboard) tr {border-top:1px solid var(--border);padding:10px 0}
+  :is(.analysis,#dashboard) td {display:flex;gap:12px;justify-content:space-between;align-items:center;padding:4px 0;border:0}
+  :is(.analysis,#dashboard) td:first-child {font-weight:600;color:var(--green);max-width:none;flex-wrap:wrap}
+  :is(.analysis,#dashboard) td:not(:first-child)::before {content:attr(data-label);color:var(--muted)}
+  :is(.analysis,#dashboard) td:first-child a {overflow-wrap:anywhere;max-width:100%}
+}
+@media(max-width:600px){.spend {gap:8px}.spend>div {padding:12px}.spend span {font-size:12px}.analysis .heading {gap:4px}nav a {display:inline-flex}}

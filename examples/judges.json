@@ -1,0 +1,16 @@
+[
+  {
+    "model": "replace-primary",
+    "url": "https://primary.example.com/v1/chat/completions",
+    "apiKeyEnv": "RAGDIFF_PRIMARY_API_KEY",
+    "inputPerMillion": 2.50,
+    "outputPerMillion": 10.00
+  },
+  {
+    "model": "replace-reviewer",
+    "url": "https://reviewer.example.com/v1/chat/completions",
+    "apiKeyEnv": "RAGDIFF_REVIEWER_API_KEY",
+    "inputPerMillion": 0.80,
+    "outputPerMillion": 3.00
+  }
+]

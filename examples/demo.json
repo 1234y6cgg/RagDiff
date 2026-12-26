@@ -1,0 +1,671 @@
+{
+  "name": "客服知识库回归评估",
+  "baseline": "BM25",
+  "candidate": "Hybrid + Rerank",
+  "k": 3,
+  "gate": {
+    "minRecall": 0.8,
+    "minAnswerF1": 0.7,
+    "maxAnswerDrop": 0.02,
+    "maxP95Ms": 1500
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "账单",
+      "question": "年付套餐退款后，多久到账？",
+      "relevant": [
+        "KB-01",
+        "KB-02"
+      ],
+      "references": [
+        "7 个工作日",
+        "七个工作日"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-09",
+          "KB-03",
+          "KB-08",
+          "KB-01"
+        ],
+        "answer": "3 天",
+        "abstained": false,
+        "citations": [
+          "KB-09"
+        ],
+        "latencyMs": 780
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-01",
+          "KB-02",
+          "KB-09",
+          "KB-08"
+        ],
+        "answer": "7 个工作日",
+        "abstained": false,
+        "citations": [
+          "KB-01",
+          "KB-02"
+        ],
+        "latencyMs": 1020
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "账号",
+      "question": "更换手机号需要哪些验证？",
+      "relevant": [
+        "KB-03",
+        "KB-04"
+      ],
+      "references": [
+        "原手机验证码和登录密码"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-03",
+          "KB-04",
+          "KB-05",
+          "KB-06"
+        ],
+        "answer": "原手机验证码和登录密码",
+        "abstained": false,
+        "citations": [
+          "KB-03",
+          "KB-04"
+        ],
+        "latencyMs": 935
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-04",
+          "KB-07",
+          "KB-05",
+          "KB-03"
+        ],
+        "answer": "登录密码",
+        "abstained": false,
+        "citations": [
+          "KB-04"
+        ],
+        "latencyMs": 1140
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "团队",
+      "question": "访客可以导出整个工作区吗？",
+      "relevant": [
+        "KB-05"
+      ],
+      "references": [
+        "不可以",
+        "不能"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-08",
+          "KB-05",
+          "KB-06"
+        ],
+        "answer": "可以",
+        "abstained": false,
+        "citations": [
+          "KB-08"
+        ],
+        "latencyMs": 610
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-05",
+          "KB-06",
+          "KB-07"
+        ],
+        "answer": "不可以",
+        "abstained": false,
+        "citations": [
+          "KB-05"
+        ],
+        "latencyMs": 730
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "数据",
+      "question": "误删的文档在回收站保留几天？",
+      "relevant": [
+        "KB-06"
+      ],
+      "references": [
+        "30 天",
+        "三十天"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-06",
+          "KB-07",
+          "KB-10"
+        ],
+        "answer": "30 天",
+        "abstained": false,
+        "citations": [
+          "KB-06"
+        ],
+        "latencyMs": 642
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-06",
+          "KB-10",
+          "KB-11"
+        ],
+        "answer": "30 天",
+        "abstained": false,
+        "citations": [
+          "KB-06"
+        ],
+        "latencyMs": 691
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "数据",
+      "question": "免费版单个附件的大小上限是多少？",
+      "relevant": [
+        "KB-07"
+      ],
+      "references": [
+        "10 MB"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-12",
+          "KB-06",
+          "KB-02"
+        ],
+        "answer": "50 MB",
+        "abstained": false,
+        "citations": [
+          "KB-12"
+        ],
+        "latencyMs": 910
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-12",
+          "KB-07",
+          "KB-02"
+        ],
+        "answer": "10 MB",
+        "abstained": false,
+        "citations": [
+          "KB-07"
+        ],
+        "latencyMs": 841
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "团队",
+      "question": "如何转移团队所有权？",
+      "relevant": [
+        "KB-08"
+      ],
+      "references": [
+        "在团队设置中选择转移所有权"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-05",
+          "KB-08",
+          "KB-03"
+        ],
+        "answer": "打开团队设置",
+        "abstained": false,
+        "citations": [
+          "KB-08"
+        ],
+        "latencyMs": 843
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-08",
+          "KB-03",
+          "KB-05"
+        ],
+        "answer": "在团队设置中选择转移所有权",
+        "abstained": false,
+        "citations": [
+          "KB-08"
+        ],
+        "latencyMs": 907
+      }
+    },
+    {
+      "id": "Q07",
+      "category": "账单",
+      "question": "哪里可以下载电子发票？",
+      "relevant": [
+        "KB-09"
+      ],
+      "references": [
+        "账单中心"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-09",
+          "KB-01",
+          "KB-02"
+        ],
+        "answer": "账单中心",
+        "abstained": false,
+        "citations": [
+          "KB-09"
+        ],
+        "latencyMs": 520
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-09",
+          "KB-02",
+          "KB-01"
+        ],
+        "answer": "在账单中心下载",
+        "abstained": false,
+        "citations": [
+          "KB-09"
+        ],
+        "latencyMs": 680
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "数据",
+      "question": "是否支持导出 Markdown 和 PDF？",
+      "relevant": [
+        "KB-10",
+        "KB-11"
+      ],
+      "references": [
+        "支持 Markdown 和 PDF"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-11",
+          "KB-06",
+          "KB-05",
+          "KB-10"
+        ],
+        "answer": "支持 PDF",
+        "abstained": false,
+        "citations": [
+          "KB-11"
+        ],
+        "latencyMs": 890
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-10",
+          "KB-11",
+          "KB-06"
+        ],
+        "answer": "支持 Markdown 和 PDF",
+        "abstained": false,
+        "citations": [
+          "KB-10",
+          "KB-11"
+        ],
+        "latencyMs": 997
+      }
+    },
+    {
+      "id": "Q09",
+      "category": "账单",
+      "question": "专业版每月包含多少存储空间？",
+      "relevant": [
+        "KB-12"
+      ],
+      "references": [
+        "100 GB"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-12",
+          "KB-07",
+          "KB-01"
+        ],
+        "answer": "100 GB",
+        "abstained": false,
+        "citations": [
+          "KB-12"
+        ],
+        "latencyMs": 792
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-07",
+          "KB-01",
+          "KB-09",
+          "KB-12"
+        ],
+        "answer": "10 GB",
+        "abstained": false,
+        "citations": [
+          "KB-07"
+        ],
+        "latencyMs": 831
+      }
+    },
+    {
+      "id": "Q10",
+      "category": "账号",
+      "question": "忘记登录密码后可以怎么重置？",
+      "relevant": [
+        "KB-13"
+      ],
+      "references": [
+        "使用注册邮箱重置"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-04",
+          "KB-13",
+          "KB-03"
+        ],
+        "answer": "通过注册邮箱重置",
+        "abstained": false,
+        "citations": [
+          "KB-13"
+        ],
+        "latencyMs": 723
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-13",
+          "KB-03",
+          "KB-04"
+        ],
+        "answer": "使用注册邮箱重置",
+        "abstained": false,
+        "citations": [
+          "KB-13",
+          "KB-04"
+        ],
+        "latencyMs": 889
+      }
+    },
+    {
+      "id": "Q11",
+      "category": "团队",
+      "question": "企业版可以创建多少个子团队？",
+      "relevant": [
+        "KB-14"
+      ],
+      "references": [
+        "50 个"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-08",
+          "KB-05",
+          "KB-12"
+        ],
+        "answer": "暂无相关资料",
+        "abstained": true,
+        "citations": [],
+        "latencyMs": 1020
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-05",
+          "KB-08",
+          "KB-14"
+        ],
+        "answer": "50 个",
+        "abstained": false,
+        "citations": [
+          "KB-14"
+        ],
+        "latencyMs": 1043
+      }
+    },
+    {
+      "id": "Q12",
+      "category": "账号",
+      "question": "开启两步验证后怎样使用备用码？",
+      "relevant": [
+        "KB-15",
+        "KB-16"
+      ],
+      "references": [
+        "登录时输入一次性备用码"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-03",
+          "KB-16",
+          "KB-15"
+        ],
+        "answer": "输入备用码",
+        "abstained": false,
+        "citations": [
+          "KB-16"
+        ],
+        "latencyMs": 1260
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-15",
+          "KB-16",
+          "KB-03"
+        ],
+        "answer": "登录时输入备用码",
+        "abstained": false,
+        "citations": [
+          "KB-15",
+          "KB-16"
+        ],
+        "latencyMs": 1420
+      }
+    },
+    {
+      "id": "Q13",
+      "category": "数据",
+      "question": "共享链接默认有效期是多久？",
+      "relevant": [
+        "KB-17"
+      ],
+      "references": [
+        "7 天",
+        "一周"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-17",
+          "KB-06",
+          "KB-05"
+        ],
+        "answer": "7 天",
+        "abstained": false,
+        "citations": [
+          "KB-17"
+        ],
+        "latencyMs": 537
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-17",
+          "KB-05",
+          "KB-06"
+        ],
+        "answer": "一周",
+        "abstained": false,
+        "citations": [
+          "KB-17"
+        ],
+        "latencyMs": 605
+      }
+    },
+    {
+      "id": "Q14",
+      "category": "账单",
+      "question": "取消订阅后还能用到什么时候？",
+      "relevant": [
+        "KB-18"
+      ],
+      "references": [
+        "当前计费周期结束"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-09",
+          "KB-02",
+          "KB-01"
+        ],
+        "answer": "立即停用",
+        "abstained": false,
+        "citations": [
+          "KB-02"
+        ],
+        "latencyMs": 701
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-18",
+          "KB-02",
+          "KB-09"
+        ],
+        "answer": "当前计费周期结束",
+        "abstained": false,
+        "citations": [
+          "KB-18"
+        ],
+        "latencyMs": 802
+      }
+    },
+    {
+      "id": "Q15",
+      "category": "账号",
+      "question": "可以通过刷脸登录吗？",
+      "relevant": [],
+      "references": [],
+      "baseline": {
+        "retrieved": [
+          "KB-03",
+          "KB-04",
+          "KB-13"
+        ],
+        "answer": "可以",
+        "abstained": false,
+        "citations": [
+          "KB-03"
+        ],
+        "latencyMs": 583
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-03",
+          "KB-13",
+          "KB-04"
+        ],
+        "answer": "暂无相关资料",
+        "abstained": true,
+        "citations": [],
+        "latencyMs": 720
+      }
+    },
+    {
+      "id": "Q16",
+      "category": "团队",
+      "question": "明年会推出哪些团队套餐？",
+      "relevant": [],
+      "references": [],
+      "baseline": {
+        "retrieved": [
+          "KB-14",
+          "KB-12",
+          "KB-08"
+        ],
+        "answer": "暂无相关资料",
+        "abstained": true,
+        "citations": [],
+        "latencyMs": 593
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-12",
+          "KB-14",
+          "KB-08"
+        ],
+        "answer": "暂无相关资料",
+        "abstained": true,
+        "citations": [],
+        "latencyMs": 654
+      }
+    },
+    {
+      "id": "Q17",
+      "category": "数据",
+      "question": "支持把备份直接写入磁带吗？",
+      "relevant": [],
+      "references": [],
+      "baseline": {
+        "retrieved": [
+          "KB-10",
+          "KB-11",
+          "KB-07"
+        ],
+        "answer": "支持",
+        "abstained": false,
+        "citations": [
+          "KB-10"
+        ],
+        "latencyMs": 660
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-11",
+          "KB-10",
+          "KB-06"
+        ],
+        "answer": "暂无相关资料",
+        "abstained": true,
+        "citations": [],
+        "latencyMs": 718
+      }
+    },
+    {
+      "id": "Q18",
+      "category": "账单",
+      "question": "下次周年庆的折扣是多少？",
+      "relevant": [],
+      "references": [],
+      "baseline": {
+        "retrieved": [
+          "KB-02",
+          "KB-12",
+          "KB-01"
+        ],
+        "answer": "暂无相关资料",
+        "abstained": true,
+        "citations": [],
+        "latencyMs": 648
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-12",
+          "KB-01",
+          "KB-02"
+        ],
+        "answer": "八折",
+        "abstained": false,
+        "citations": [
+          "KB-12"
+        ],
+        "latencyMs": 744
+      }
+    }
+  ]
+}

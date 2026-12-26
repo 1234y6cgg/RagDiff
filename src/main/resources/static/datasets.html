@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>评测数据集 · RagDiff</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="datasets.css">
+  <script defer src="datasets.js"></script>
+  <script src="session.js"></script>
+</head>
+<body>
+<header><div class="wrap line">
+  <a class="brand" href="/"><img src="mark.svg" width="34" alt="">RagDiff</a>
+  <span class="subtitle">RAG 回归评估　v1.0</span>
+  <nav><a class="batchLink" href="/insights.html">链路诊断</a><a class="batchLink" href="/monitor.html">质量监控</a><a class="batchLink" href="/datasets.html" aria-current="page">数据集</a><a href="/batch.html">批量评测</a><a href="/history.html">实验历史</a><a href="/costs.html">评测费用</a><a href="/">评估看板</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><div class="line"><h1>评测数据集</h1><span id="db" class="chip"></span></div>
+      <div class="meta">从知识库生成问答，逐题核对证据后发布可复用的评测版本。</div></div>
+    <div class="actions"><button id="sample">载入演示数据</button><button class="primary" id="create">＋ 新建数据集</button></div>
+  </div>
+  <div role="alert" id="error" hidden></div>
+  <div class="workspace">
+    <aside class="box">
+      <div class="line heading"><h2>我的数据集</h2><button class="link" id="refresh">刷新</button></div>
+      <input id="find" type="search" aria-label="查找数据集" placeholder="搜索名称">
+      <div id="library"></div>
+      <label class="sub"><input type="checkbox" id="archived"> 仅看已归档</label>
+    </aside>
+    <section id="empty" class="box">
+      <img src="mark.svg" width="48" alt="">
+      <h2>选择或新建数据集</h2>
+      <p class="sub">可以导入自己的文档，也可以从演示开始。演示使用本地规则，不调用模型。</p>
+    </section>
+    <section id="workspace" hidden>
+      <section class="box overview">
+        <div class="line heading"><div><h2 id="title"></h2><div class="meta" id="stamp"></div></div>
+          <div class="actions"><button id="manage">管理</button><button id="upload">导入文档</button><button id="generate" class="primary">生成问答</button></div>
+        </div>
+        <div id="stats"></div>
+        <div class="dist"><div id="levels"></div><div id="bar"></div></div>
+      </section>
+      <section class="box content">
+        <div class="line tabs">
+          <button data-view="items">题目审核</button><button data-view="docs">来源文档</button><button data-view="versions">发布版本</button>
+          <button class="link" id="publish">发布新版本 ↗</button>
+        </div>
+        <div id="filters" class="actions">
+          <input id="search" type="search" placeholder="搜索问题、答案或分类" aria-label="搜索题目">
+          <select id="state" aria-label="审核状态"></select><select id="level" aria-label="难度"></select>
+          <button id="manual">＋ 手动出题</button>
+        </div>
+        <div id="rows"></div>
+      </section>
+    </section>
+  </div>
+  <footer>文档和标注可能包含敏感内容。仅在本机使用，导出前请检查数据。</footer>
+</main>
+<dialog id="dialog">
+  <div class="line heading"><h2 id="caption"></h2><button id="close" aria-label="关闭">×</button></div>
+  <div id="issue" role="alert" hidden></div>
+  <div id="body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

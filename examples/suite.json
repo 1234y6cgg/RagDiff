@@ -1,0 +1,206 @@
+{
+  "name": "客服知识库批量回归",
+  "baseline": "BM25",
+  "candidate": "Hybrid + Rerank",
+  "k": 3,
+  "gate": {
+    "minRecall": 0.8,
+    "minAnswerF1": 0.7,
+    "maxAnswerDrop": 0.02
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "账单",
+      "question": "年付套餐退款后，多久到账？",
+      "relevant": [
+        "KB-01",
+        "KB-02"
+      ],
+      "references": [
+        "7 个工作日",
+        "七个工作日"
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "账号",
+      "question": "更换手机号需要哪些验证？",
+      "relevant": [
+        "KB-03",
+        "KB-04"
+      ],
+      "references": [
+        "原手机验证码和登录密码"
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "团队",
+      "question": "访客可以导出整个工作区吗？",
+      "relevant": [
+        "KB-05"
+      ],
+      "references": [
+        "不可以",
+        "不能"
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "数据",
+      "question": "误删的文档在回收站保留几天？",
+      "relevant": [
+        "KB-06"
+      ],
+      "references": [
+        "30 天",
+        "三十天"
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "数据",
+      "question": "免费版单个附件的大小上限是多少？",
+      "relevant": [
+        "KB-07"
+      ],
+      "references": [
+        "10 MB"
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "团队",
+      "question": "如何转移团队所有权？",
+      "relevant": [
+        "KB-08"
+      ],
+      "references": [
+        "在团队设置中选择转移所有权"
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "账单",
+      "question": "哪里可以下载电子发票？",
+      "relevant": [
+        "KB-09"
+      ],
+      "references": [
+        "账单中心"
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "数据",
+      "question": "是否支持导出 Markdown 和 PDF？",
+      "relevant": [
+        "KB-10",
+        "KB-11"
+      ],
+      "references": [
+        "支持 Markdown 和 PDF"
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "账单",
+      "question": "专业版每月包含多少存储空间？",
+      "relevant": [
+        "KB-12"
+      ],
+      "references": [
+        "100 GB"
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "账号",
+      "question": "忘记登录密码后可以怎么重置？",
+      "relevant": [
+        "KB-13"
+      ],
+      "references": [
+        "使用注册邮箱重置"
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "团队",
+      "question": "企业版可以创建多少个子团队？",
+      "relevant": [
+        "KB-14"
+      ],
+      "references": [
+        "50 个"
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "账号",
+      "question": "开启两步验证后怎样使用备用码？",
+      "relevant": [
+        "KB-15",
+        "KB-16"
+      ],
+      "references": [
+        "登录时输入一次性备用码"
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "数据",
+      "question": "共享链接默认有效期是多久？",
+      "relevant": [
+        "KB-17"
+      ],
+      "references": [
+        "7 天",
+        "一周"
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "账单",
+      "question": "取消订阅后还能用到什么时候？",
+      "relevant": [
+        "KB-18"
+      ],
+      "references": [
+        "当前计费周期结束"
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "账号",
+      "question": "可以通过刷脸登录吗？",
+      "relevant": [],
+      "references": []
+    },
+    {
+      "id": "Q16",
+      "category": "团队",
+      "question": "明年会推出哪些团队套餐？",
+      "relevant": [],
+      "references": []
+    },
+    {
+      "id": "Q17",
+      "category": "数据",
+      "question": "支持把备份直接写入磁带吗？",
+      "relevant": [],
+      "references": []
+    },
+    {
+      "id": "Q18",
+      "category": "账单",
+      "question": "下次周年庆的折扣是多少？",
+      "relevant": [],
+      "references": []
+    }
+  ],
+  "concurrency": 4,
+  "timeoutMs": 15000,
+  "retries": 0
+}

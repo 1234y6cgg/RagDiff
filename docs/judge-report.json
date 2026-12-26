@@ -1,0 +1,616 @@
+{
+  "name": "客服回答证据复核",
+  "baseline": "Prompt v1",
+  "candidate": "Prompt v2",
+  "k": 3,
+  "metrics": {
+    "p95Ms": {
+      "count": 6,
+      "baseline": 780.0,
+      "candidate": 946.0,
+      "delta": 166.0,
+      "ci95": null
+    },
+    "recall": {
+      "count": 5,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "precision": {
+      "count": 5,
+      "baseline": 0.3333333333333333,
+      "candidate": 0.3333333333333333,
+      "delta": 0.0,
+      "ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "mrr": {
+      "count": 5,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "ndcg": {
+      "count": 5,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "citationRecall": {
+      "count": 5,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "citationPrecision": {
+      "count": 5,
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "answerF1": {
+      "count": 5,
+      "baseline": 0.42714285714285716,
+      "candidate": 0.3282051282051282,
+      "delta": -0.09893772893772895,
+      "ci95": {
+        "low": -0.3269230769230769,
+        "high": 0.2539194139194139
+      }
+    },
+    "exactMatch": {
+      "count": 5,
+      "baseline": 0.0,
+      "candidate": 0.0,
+      "delta": 0.0,
+      "ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "faithfulness": {
+      "count": 5,
+      "baseline": 0.4,
+      "candidate": 0.7,
+      "delta": 0.29999999999999993,
+      "ci95": {
+        "low": -0.5,
+        "high": 1.0
+      }
+    },
+    "relevance": {
+      "count": 5,
+      "baseline": 1.0,
+      "candidate": 0.8,
+      "delta": -0.19999999999999996,
+      "ci95": {
+        "low": -0.5,
+        "high": 0.0
+      }
+    },
+    "hallucinationRate": {
+      "count": 5,
+      "baseline": 0.6,
+      "candidate": 0.4,
+      "delta": -0.19999999999999996,
+      "ci95": {
+        "low": -1.0,
+        "high": 0.6
+      }
+    },
+    "abstention": {
+      "count": 1,
+      "baseline": 0.0,
+      "candidate": 1.0,
+      "delta": 1.0,
+      "ci95": null
+    }
+  },
+  "rows": [
+    {
+      "id": "J01",
+      "baseline": {
+        "latencyMs": 620.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.6666666666666666,
+        "exactMatch": 0.0,
+        "faithfulness": 1.0,
+        "relevance": 1.0,
+        "hallucinationRate": 0.0
+      },
+      "candidate": {
+        "latencyMs": 811.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.3333333333333333,
+        "exactMatch": 0.0,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "hallucinationRate": 1.0
+      },
+      "baselineSignals": [],
+      "candidateSignals": [
+        "NUMBER_MISMATCH",
+        "HALLUCINATION_RISK",
+        "CONTRADICTED"
+      ],
+      "judgment": {
+        "baseline": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "直接回答了容量。",
+            "claims": [
+              {
+                "text": "每月 100 GB",
+                "label": "SUPPORTED",
+                "documentId": "KB-12",
+                "quote": "专业版每月包含 100 GB 存储空间。",
+                "reason": "月度容量与文档一致。"
+              }
+            ]
+          },
+          "faithfulness": 1.0,
+          "relevance": 1.0,
+          "hallucinationRate": 0.0
+        },
+        "candidate": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "直接回答了容量，数字错误另计。",
+            "claims": [
+              {
+                "text": "每月 10 GB",
+                "label": "CONTRADICTED",
+                "documentId": "KB-12",
+                "quote": "专业版每月包含 100 GB 存储空间。",
+                "reason": "原文明确写的是 100 GB。"
+              }
+            ]
+          },
+          "faithfulness": 0.0,
+          "relevance": 1.0,
+          "hallucinationRate": 1.0
+        }
+      }
+    },
+    {
+      "id": "J02",
+      "baseline": {
+        "latencyMs": 652.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.6666666666666666,
+        "exactMatch": 0.0,
+        "faithfulness": 1.0,
+        "relevance": 1.0,
+        "hallucinationRate": 0.0
+      },
+      "candidate": {
+        "latencyMs": 838.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.3076923076923077,
+        "exactMatch": 0.0,
+        "faithfulness": 0.5,
+        "relevance": 0.75,
+        "hallucinationRate": 1.0
+      },
+      "baselineSignals": [],
+      "candidateSignals": [
+        "HALLUCINATION_RISK",
+        "UNSUPPORTED"
+      ],
+      "judgment": {
+        "baseline": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "说明了保留时长。",
+            "claims": [
+              {
+                "text": "保留 30 天",
+                "label": "SUPPORTED",
+                "documentId": "KB-06",
+                "quote": "误删的文件会在回收站保留 30 天。",
+                "reason": "保留时长与原文相符。"
+              }
+            ]
+          },
+          "faithfulness": 1.0,
+          "relevance": 1.0,
+          "hallucinationRate": 0.0
+        },
+        "candidate": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 3,
+            "reason": "回答了期限，还补充了额外承诺。",
+            "claims": [
+              {
+                "text": "保留 30 天",
+                "label": "SUPPORTED",
+                "documentId": "KB-06",
+                "quote": "误删的文件会在回收站保留 30 天。",
+                "reason": "文档明确给出 30 天。"
+              },
+              {
+                "text": "之后可免费恢复",
+                "label": "UNSUPPORTED",
+                "documentId": "",
+                "quote": "",
+                "reason": "未提及到期后的恢复方式或收费规则。"
+              }
+            ]
+          },
+          "faithfulness": 0.5,
+          "relevance": 0.75,
+          "hallucinationRate": 1.0
+        }
+      }
+    },
+    {
+      "id": "J03",
+      "baseline": {
+        "latencyMs": 684.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.25,
+        "exactMatch": 0.0,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "hallucinationRate": 1.0
+      },
+      "candidate": {
+        "latencyMs": 865.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.0,
+        "exactMatch": 0.0,
+        "faithfulness": 1.0,
+        "relevance": 0.25,
+        "hallucinationRate": 0.0
+      },
+      "baselineSignals": [
+        "HALLUCINATION_RISK",
+        "UNSUPPORTED"
+      ],
+      "candidateSignals": [
+        "LOW_RELEVANCE"
+      ],
+      "judgment": {
+        "baseline": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "提供了重置方法。",
+            "claims": [
+              {
+                "text": "可以刷脸重置",
+                "label": "UNSUPPORTED",
+                "documentId": "",
+                "quote": "",
+                "reason": "文档没有提到刷脸重置。"
+              }
+            ]
+          },
+          "faithfulness": 0.0,
+          "relevance": 1.0,
+          "hallucinationRate": 1.0
+        },
+        "candidate": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 1,
+            "reason": "提到了账号安全，没有回答怎么重置密码。",
+            "claims": [
+              {
+                "text": "账号支持两步验证",
+                "label": "SUPPORTED",
+                "documentId": "KB-13",
+                "quote": "可以通过注册邮箱重置密码。账号支持两步验证。",
+                "reason": "原文确认支持两步验证。"
+              }
+            ]
+          },
+          "faithfulness": 1.0,
+          "relevance": 0.25,
+          "hallucinationRate": 0.0
+        }
+      }
+    },
+    {
+      "id": "J04",
+      "baseline": {
+        "latencyMs": 716.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.2857142857142857,
+        "exactMatch": 0.0,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "hallucinationRate": 1.0
+      },
+      "candidate": {
+        "latencyMs": 892.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.14285714285714285,
+        "exactMatch": 0.0,
+        "faithfulness": 1.0,
+        "relevance": 1.0,
+        "hallucinationRate": 0.0
+      },
+      "baselineSignals": [
+        "HALLUCINATION_RISK",
+        "CONTRADICTED"
+      ],
+      "candidateSignals": [],
+      "judgment": {
+        "baseline": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "明确回答了权限问题。",
+            "claims": [
+              {
+                "text": "访客可以导出整个工作区",
+                "label": "CONTRADICTED",
+                "documentId": "KB-05",
+                "quote": "访客无权导出整个工作区。",
+                "reason": "原文明确禁止访客执行该操作。"
+              }
+            ]
+          },
+          "faithfulness": 0.0,
+          "relevance": 1.0,
+          "hallucinationRate": 1.0
+        },
+        "candidate": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "直接说明了访客权限。",
+            "claims": [
+              {
+                "text": "访客不能导出整个工作区",
+                "label": "SUPPORTED",
+                "documentId": "KB-05",
+                "quote": "访客无权导出整个工作区。",
+                "reason": "与无权导出的要求一致。"
+              }
+            ]
+          },
+          "faithfulness": 1.0,
+          "relevance": 1.0,
+          "hallucinationRate": 0.0
+        }
+      }
+    },
+    {
+      "id": "J05",
+      "baseline": {
+        "latencyMs": 748.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.26666666666666666,
+        "exactMatch": 0.0,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "hallucinationRate": 1.0
+      },
+      "candidate": {
+        "latencyMs": 919.0,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "citationRecall": 1.0,
+        "citationPrecision": 1.0,
+        "answerF1": 0.8571428571428571,
+        "exactMatch": 0.0,
+        "faithfulness": 1.0,
+        "relevance": 1.0,
+        "hallucinationRate": 0.0
+      },
+      "baselineSignals": [
+        "HALLUCINATION_RISK",
+        "UNSUPPORTED"
+      ],
+      "candidateSignals": [],
+      "judgment": {
+        "baseline": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "直接回答了时长。",
+            "claims": [
+              {
+                "text": "7 天内到账",
+                "label": "UNSUPPORTED",
+                "documentId": "",
+                "quote": "",
+                "reason": "七个工作日不能保证等于七个自然日。"
+              }
+            ]
+          },
+          "faithfulness": 0.0,
+          "relevance": 1.0,
+          "hallucinationRate": 1.0
+        },
+        "candidate": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "给出了明确的工作日口径。",
+            "claims": [
+              {
+                "text": "7 个工作日内到账",
+                "label": "SUPPORTED",
+                "documentId": "KB-02",
+                "quote": "年付订单的退款将在 7 个工作日内到账。",
+                "reason": "与退款时限一致。"
+              }
+            ]
+          },
+          "faithfulness": 1.0,
+          "relevance": 1.0,
+          "hallucinationRate": 0.0
+        }
+      }
+    },
+    {
+      "id": "J06",
+      "baseline": {
+        "latencyMs": 780.0,
+        "abstention": 0.0
+      },
+      "candidate": {
+        "latencyMs": 946.0,
+        "abstention": 1.0
+      },
+      "baselineSignals": [
+        "MISSING_ABSTENTION",
+        "HALLUCINATION_RISK",
+        "UNSUPPORTED"
+      ],
+      "candidateSignals": [],
+      "judgment": {
+        "baseline": {
+          "status": "OK",
+          "verdict": {
+            "relevance": 4,
+            "reason": "给出了折扣。",
+            "claims": [
+              {
+                "text": "明年打八折",
+                "label": "UNSUPPORTED",
+                "documentId": "",
+                "quote": "",
+                "reason": "订阅周期不能说明次年折扣。"
+              }
+            ]
+          },
+          "faithfulness": 0.0,
+          "relevance": 1.0,
+          "hallucinationRate": 1.0
+        },
+        "candidate": {
+          "status": "ABSTAINED"
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "rule": "judgeErrors",
+      "threshold": 0.0,
+      "actual": 0.0,
+      "passed": true
+    },
+    {
+      "rule": "minFaithfulness",
+      "threshold": 0.85,
+      "actual": 0.7,
+      "passed": false
+    },
+    {
+      "rule": "minRelevance",
+      "threshold": 0.8,
+      "actual": 0.8,
+      "passed": true
+    },
+    {
+      "rule": "maxHallucinationRate",
+      "threshold": 0.2,
+      "actual": 0.4,
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "judge": {
+    "mode": "DEMO",
+    "model": "人工样例",
+    "rubric": "grounding-v1",
+    "baseline": {
+      "scored": 6,
+      "abstained": 0,
+      "errors": 0,
+      "flagged": 4,
+      "faithfulness": 0.3333333333333333,
+      "relevance": 1.0,
+      "hallucinationRate": 0.6666666666666666
+    },
+    "candidate": {
+      "scored": 5,
+      "abstained": 1,
+      "errors": 0,
+      "flagged": 2,
+      "faithfulness": 0.7,
+      "relevance": 0.8,
+      "hallucinationRate": 0.4
+    },
+    "paired": 5
+  }
+}

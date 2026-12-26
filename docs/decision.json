@@ -1,0 +1,45 @@
+{
+  "status" : "PASS",
+  "checks" : [ {
+    "metric" : "recall",
+    "source" : "LIMIT",
+    "actual" : 0.8928571428571429,
+    "reference" : null,
+    "operator" : ">=",
+    "threshold" : 0.8,
+    "passed" : true
+  }, {
+    "metric" : "recall",
+    "source" : "BASELINE",
+    "actual" : 0.8928571428571429,
+    "reference" : 0.6785714285714286,
+    "operator" : ">=",
+    "threshold" : 0.6585714285714286,
+    "passed" : true
+  }, {
+    "metric" : "answerF1",
+    "source" : "LIMIT",
+    "actual" : 0.9001936659831397,
+    "reference" : null,
+    "operator" : ">=",
+    "threshold" : 0.7,
+    "passed" : true
+  }, {
+    "metric" : "answerF1",
+    "source" : "BASELINE",
+    "actual" : 0.9001936659831397,
+    "reference" : 0.6318609022556391,
+    "operator" : ">=",
+    "threshold" : 0.611860902255639,
+    "passed" : true
+  }, {
+    "metric" : "ndcg",
+    "source" : "BASELINE",
+    "actual" : 0.8388626390240654,
+    "reference" : 0.5856687755069359,
+    "operator" : ">=",
+    "threshold" : 0.5556687755069358,
+    "passed" : true
+  } ],
+  "issues" : [ ]
+}

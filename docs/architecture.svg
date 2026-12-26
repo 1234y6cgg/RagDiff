@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="586" viewBox="0 0 1180 586" role="img" aria-labelledby="title desc">
+  <title id="title">RagDiff 1.0 系统架构</title>
+  <desc id="desc">团队请求经 JWT、项目角色检查后进入业务服务。队列以 MySQL 为准，Redis 分发任务。命令行共享评测内核。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#57897d"/></marker>
+    <style>
+      text{font-family:Inter,'Segoe UI','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#163e35;font-size:19px;font-weight:600}
+      .note{font-size:15px;fill:#4b6b62;font-weight:400}
+      .cap{fill:#4b6b62;font-size:14px;letter-spacing:2px}
+      .card{fill:white;stroke:#c9dfd7;stroke-width:1.4;rx:13}
+      .route{fill:none;stroke:#57897d;stroke-width:2;marker-end:url(#arrow)}
+      .both{marker-start:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1180" height="586" rx="20" fill="#f1f6f4"/>
+  <rect width="1180" height="72" rx="20" fill="#103e35"/><path d="M0 48h1180v24H0z" fill="#103e35"/>
+  <text x="30" y="45" style="font-size:25px;fill:white">RagDiff　/　系统架构</text>
+  <text x="1148" y="44" text-anchor="end" style="font-size:16px;fill:#b6e2d6">Java 17　 ·　 Spring Boot 3　 ·　 v1.0</text>
+  <g text-anchor="middle">
+    <text x="140" y="113" class="cap">访问入口</text><text x="445" y="113" class="cap">身份与业务</text>
+    <text x="757" y="113" class="cap">评测服务</text><text x="1040" y="113" class="cap">存储与外部服务</text>
+    <rect class="card" x="28" y="136" width="224" height="97"/>
+    <text x="140" y="175">团队看板 / Swagger</text><text class="note" x="140" y="205">浏览器 · REST API</text>
+    <rect class="card" x="311" y="136" width="268" height="97"/>
+    <text x="445" y="175">JWT + 项目 RBAC</text><text class="note" x="445" y="205">令牌版本 · 项目成员 · 角色</text>
+    <rect class="card" x="633" y="136" width="248" height="97"/>
+    <text x="757" y="175">业务服务</text><text class="note" x="757" y="205">数据集 · 历史 · 费用 · 诊断</text>
+    <rect class="card" x="931" y="136" width="220" height="97"/>
+    <text x="1041" y="175">MySQL 8.4</text><text class="note" x="1041" y="205">账号 · 快照 · 任务 · 断点</text>
+    <rect class="card" x="311" y="285" width="268" height="97"/>
+    <text x="445" y="324">回归计划与质量监控</text><text class="note" x="445" y="354">固定题集 · 退化检查 · 告警</text>
+    <rect class="card" x="633" y="285" width="248" height="97"/>
+    <text x="757" y="324">批量任务 Worker</text><text class="note" x="757" y="354">恢复项目 · 按租约执行 · 补跑</text>
+    <rect class="card" x="931" y="285" width="220" height="97"/>
+    <text x="1041" y="324">Redis 7</text><text class="note" x="1041" y="354">待执行任务分发</text>
+    <rect class="card" x="28" y="285" width="224" height="97"/>
+    <text x="140" y="324">Webhook</text><text class="note" x="140" y="354">签名 · 失败与恢复通知</text>
+    <rect class="card" x="28" y="437" width="224" height="101"/>
+    <text x="140" y="476">CLI / GitHub Actions</text><text class="note" x="140" y="507">批次文件 · 退出码 · 归档</text>
+    <rect x="311" y="437" width="570" height="101" rx="14" fill="#d6f1e7" stroke="#68af95"/>
+    <text x="596" y="476">共享评测内核</text><text class="note" x="596" y="507">并发配对　·　检索和回答指标　·　多裁判　·　Trace　·　门禁</text>
+    <rect class="card" x="931" y="437" width="220" height="101"/>
+    <text x="1041" y="476">RAG / 模型接口</text><text class="note" x="1041" y="507">基线 · 候选 · 可选模型</text>
+  </g>
+  <path class="route" d="M252 184H310"/><path class="route" d="M579 184H632"/>
+  <path class="route both" d="M881 184H930"/><path class="route" d="M445 233V284"/>
+  <path class="route" d="M311 333H253"/><path class="route" d="M579 333H632"/>
+  <path class="route" d="M757 233V284"/><path class="route both" d="M881 333H930"/>
+  <path class="route both" d="M855 285V259H1041V234"/>
+  <path class="route" d="M757 382V436"/><path class="route" d="M252 487H310"/>
+  <path class="route both" d="M881 487H930"/>
+</svg>

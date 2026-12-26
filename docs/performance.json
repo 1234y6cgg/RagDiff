@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-26T11:11:07.290Z",
+  "node": "v24.10.0",
+  "mode": "team",
+  "fixture": "examples/demo.json",
+  "historyRows": 6,
+  "appCpus": 2,
+  "appMemoryMiB": 1024,
+  "tests": [
+    {
+      "path": "history",
+      "count": 2400,
+      "concurrency": 1,
+      "failed": 0,
+      "elapsedMs": 8475,
+      "okPerSecond": 283.2,
+      "p50Ms": 3.37,
+      "p95Ms": 5.07,
+      "p99Ms": 6.44
+    },
+    {
+      "path": "history",
+      "count": 2400,
+      "concurrency": 8,
+      "failed": 0,
+      "elapsedMs": 2563,
+      "okPerSecond": 936.4,
+      "p50Ms": 5.23,
+      "p95Ms": 40.36,
+      "p99Ms": 52.62
+    },
+    {
+      "path": "history",
+      "count": 2400,
+      "concurrency": 16,
+      "failed": 0,
+      "elapsedMs": 2967,
+      "okPerSecond": 808.97,
+      "p50Ms": 10.67,
+      "p95Ms": 61.18,
+      "p99Ms": 67.9
+    },
+    {
+      "path": "evaluate",
+      "count": 1200,
+      "concurrency": 1,
+      "failed": 0,
+      "elapsedMs": 7099,
+      "okPerSecond": 169.03,
+      "p50Ms": 5.62,
+      "p95Ms": 8.3,
+      "p99Ms": 9.92
+    },
+    {
+      "path": "evaluate",
+      "count": 1200,
+      "concurrency": 8,
+      "failed": 0,
+      "elapsedMs": 2795,
+      "okPerSecond": 429.37,
+      "p50Ms": 8,
+      "p95Ms": 70.95,
+      "p99Ms": 75.88
+    },
+    {
+      "path": "evaluate",
+      "count": 1200,
+      "concurrency": 16,
+      "failed": 0,
+      "elapsedMs": 2977,
+      "okPerSecond": 403.08,
+      "p50Ms": 14.96,
+      "p95Ms": 85.34,
+      "p99Ms": 89.5
+    }
+  ]
+}

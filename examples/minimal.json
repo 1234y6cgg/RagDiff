@@ -1,0 +1,52 @@
+{
+  "name": "单题对照",
+  "baseline": "BM25",
+  "candidate": "Hybrid + Rerank",
+  "k": 3,
+  "gate": {
+    "minRecall": 0.8,
+    "minAnswerF1": 0.7,
+    "maxAnswerDrop": 0.02,
+    "maxP95Ms": 1500
+  },
+  "cases": [
+    {
+      "id": "Q09",
+      "category": "账单",
+      "question": "专业版每月包含多少存储空间？",
+      "relevant": [
+        "KB-12"
+      ],
+      "references": [
+        "100 GB"
+      ],
+      "baseline": {
+        "retrieved": [
+          "KB-12",
+          "KB-07",
+          "KB-01"
+        ],
+        "answer": "100 GB",
+        "abstained": false,
+        "citations": [
+          "KB-12"
+        ],
+        "latencyMs": 792
+      },
+      "candidate": {
+        "retrieved": [
+          "KB-07",
+          "KB-01",
+          "KB-09",
+          "KB-12"
+        ],
+        "answer": "10 GB",
+        "abstained": false,
+        "citations": [
+          "KB-07"
+        ],
+        "latencyMs": 831
+      }
+    }
+  ]
+}

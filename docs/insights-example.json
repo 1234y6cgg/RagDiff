@@ -1,0 +1,3232 @@
+{
+  "report" : {
+    "id" : "670f8d8d-929b-4162-a013-e216169119bc",
+    "name" : "客服知识库批量回归",
+    "mode" : "DEMO",
+    "total" : 18,
+    "paired" : 18,
+    "bad" : 5,
+    "traced" : 18,
+    "metrics" : {
+      "p95Ms" : {
+        "count" : 18,
+        "baseline" : 412.0,
+        "candidate" : 383.0,
+        "delta" : -29.0,
+        "ci95" : null
+      },
+      "recall" : {
+        "count" : 14,
+        "baseline" : 0.6785714285714286,
+        "candidate" : 0.8928571428571429,
+        "delta" : 0.2142857142857143,
+        "ci95" : {
+          "low" : -0.10714285714285714,
+          "high" : 0.5
+        }
+      },
+      "precision" : {
+        "count" : 14,
+        "baseline" : 0.2857142857142857,
+        "candidate" : 0.38095238095238093,
+        "delta" : 0.09523809523809523,
+        "ci95" : {
+          "low" : -0.047619047619047616,
+          "high" : 0.23809523809523808
+        }
+      },
+      "mrr" : {
+        "count" : 14,
+        "baseline" : 0.5714285714285714,
+        "candidate" : 0.8452380952380952,
+        "delta" : 0.27380952380952384,
+        "ci95" : {
+          "low" : 0.0,
+          "high" : 0.5119047619047619
+        }
+      },
+      "ndcg" : {
+        "count" : 14,
+        "baseline" : 0.5856687755069359,
+        "candidate" : 0.8388626390240654,
+        "delta" : 0.2531938635171296,
+        "ci95" : {
+          "low" : -0.02401444746534977,
+          "high" : 0.4919180576596101
+        }
+      },
+      "citationRecall" : {
+        "count" : 14,
+        "baseline" : 0.5714285714285714,
+        "candidate" : 0.8928571428571429,
+        "delta" : 0.3214285714285715,
+        "ci95" : {
+          "low" : 0.0,
+          "high" : 0.6428571428571429
+        }
+      },
+      "citationPrecision" : {
+        "count" : 14,
+        "baseline" : 0.6428571428571429,
+        "candidate" : 0.8928571428571429,
+        "delta" : 0.25,
+        "ci95" : {
+          "low" : -0.07142857142857142,
+          "high" : 0.5714285714285714
+        }
+      },
+      "answerF1" : {
+        "count" : 14,
+        "baseline" : 0.6318609022556391,
+        "candidate" : 0.9001936659831397,
+        "delta" : 0.2683327637275006,
+        "ci95" : {
+          "low" : 0.017022670312143995,
+          "high" : 0.5103127136021873
+        }
+      },
+      "exactMatch" : {
+        "count" : 14,
+        "baseline" : 0.35714285714285715,
+        "candidate" : 0.7142857142857143,
+        "delta" : 0.35714285714285715,
+        "ci95" : {
+          "low" : -0.07142857142857142,
+          "high" : 0.7142857142857143
+        }
+      },
+      "abstention" : {
+        "count" : 4,
+        "baseline" : 0.5,
+        "candidate" : 0.75,
+        "delta" : 0.25,
+        "ci95" : {
+          "low" : -0.5,
+          "high" : 1.0
+        }
+      }
+    },
+    "clusters" : [ {
+      "id" : "C1",
+      "cause" : "RERANK",
+      "title" : "重排后丢失",
+      "members" : [ "Q02", "Q09" ],
+      "keywords" : [ "些验", "号需", "手机" ],
+      "action" : "回放重排前后的候选列表，比较不同重排模型和截断深度的 Recall@K。"
+    }, {
+      "id" : "C2",
+      "cause" : "ANSWER",
+      "title" : "答案差异 · 待复核",
+      "members" : [ "Q07" ],
+      "keywords" : [ "下载", "以下", "发票" ],
+      "action" : "逐项核对数字、条件和同义表达，补充可接受参考答案后重新计算 F1。"
+    }, {
+      "id" : "C3",
+      "cause" : "CITATION",
+      "title" : "引用不匹配",
+      "members" : [ "Q10" ],
+      "keywords" : [ "么重", "以怎", "后可" ],
+      "action" : "检查生成引用是否指向实际检索文档，核对切块 ID 与标注的映射。"
+    }, {
+      "id" : "C4",
+      "cause" : "REFUSAL",
+      "title" : "拒答策略",
+      "members" : [ "Q18" ],
+      "keywords" : [ "下次", "周年", "年庆" ],
+      "action" : "按可回答与应拒答两组校准置信度阈值，分别统计误拒与误答。"
+    } ],
+    "items" : [ {
+      "id" : "Q01",
+      "question" : "年付套餐退款后，多久到账？",
+      "category" : "账单",
+      "relevant" : [ "KB-01", "KB-02" ],
+      "references" : [ "7 个工作日", "七个工作日" ],
+      "baseline" : {
+        "answer" : "3 天",
+        "retrieved" : [ "KB-09", "KB-03", "KB-08" ],
+        "citations" : [ "KB-09" ],
+        "scores" : {
+          "latencyMs" : 412.0,
+          "recall" : 0.0,
+          "precision" : 0.0,
+          "mrr" : 0.0,
+          "ndcg" : 0.0,
+          "citationRecall" : 0.0,
+          "citationPrecision" : 0.0,
+          "answerF1" : 0.0,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q01",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 412,
+          "capture" : {
+            "traceId" : "f7bb7d6e9df64415a9457a69bf0124c2",
+            "startedMs" : 1798282329353,
+            "attempts" : [ {
+              "spanId" : "4ced21390ec04e12",
+              "startMs" : 0,
+              "durationMs" : 412,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-03", "KB-08", "KB-01" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-03", "KB-08" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-03", "KB-08" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "7 个工作日",
+        "retrieved" : [ "KB-01", "KB-02", "KB-09" ],
+        "citations" : [ "KB-01", "KB-02" ],
+        "scores" : {
+          "latencyMs" : 297.0,
+          "recall" : 1.0,
+          "precision" : 0.6666666666666666,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q01",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 297,
+          "capture" : {
+            "traceId" : "4025b068f35244669e550604393560dc",
+            "startedMs" : 1798282329352,
+            "attempts" : [ {
+              "spanId" : "386da368040a452a",
+              "startMs" : 0,
+              "durationMs" : 297,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-01", "KB-02", "KB-09", "KB-08" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-01", "KB-02", "KB-09" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-01", "KB-02", "KB-09" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q02",
+      "question" : "更换手机号需要哪些验证？",
+      "category" : "账号",
+      "relevant" : [ "KB-03", "KB-04" ],
+      "references" : [ "原手机验证码和登录密码" ],
+      "baseline" : {
+        "answer" : "原手机验证码和登录密码",
+        "retrieved" : [ "KB-03", "KB-04", "KB-05" ],
+        "citations" : [ "KB-03", "KB-04" ],
+        "scores" : {
+          "latencyMs" : 365.0,
+          "recall" : 1.0,
+          "precision" : 0.6666666666666666,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q02",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 365,
+          "capture" : {
+            "traceId" : "8b56619a0cf34454b218f6321ce3701b",
+            "startedMs" : 1798282329352,
+            "attempts" : [ {
+              "spanId" : "1b9c78b6433243d1",
+              "startMs" : 0,
+              "durationMs" : 365,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-04", "KB-05", "KB-06" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-04", "KB-05" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-04", "KB-05" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "登录密码",
+        "retrieved" : [ "KB-04", "KB-07", "KB-05" ],
+        "citations" : [ "KB-04" ],
+        "scores" : {
+          "latencyMs" : 383.0,
+          "recall" : 0.5,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 0.6131471927654584,
+          "citationRecall" : 0.5,
+          "citationPrecision" : 1.0,
+          "answerF1" : 0.5333333333333333,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q02",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 383,
+          "capture" : {
+            "traceId" : "db75875eb6f549c2a55a58d6f44508cb",
+            "startedMs" : 1798282329352,
+            "attempts" : [ {
+              "spanId" : "8925923a54c14a48",
+              "startMs" : 0,
+              "durationMs" : 383,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-04", "KB-07", "KB-05", "KB-03" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-04", "KB-07", "KB-05" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-04", "KB-07", "KB-05" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ {
+        "cause" : "RERANK",
+        "title" : "重排后丢失",
+        "evidence" : "KB-03 在粗召回排第 4，重排后未进入 Top 3"
+      }, {
+        "cause" : "ANSWER",
+        "title" : "答案差异 · 待复核",
+        "evidence" : "答案 F1 从 1.000 到 0.533，需核对语义"
+      } ]
+    }, {
+      "id" : "Q03",
+      "question" : "访客可以导出整个工作区吗？",
+      "category" : "团队",
+      "relevant" : [ "KB-05" ],
+      "references" : [ "不可以", "不能" ],
+      "baseline" : {
+        "answer" : "可以",
+        "retrieved" : [ "KB-08", "KB-05", "KB-06" ],
+        "citations" : [ "KB-08" ],
+        "scores" : {
+          "latencyMs" : 139.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 0.5,
+          "ndcg" : 0.6309297535714574,
+          "citationRecall" : 0.0,
+          "citationPrecision" : 0.0,
+          "answerF1" : 0.8,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q03",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 139,
+          "capture" : {
+            "traceId" : "6d47b46cdc8b45eea8e9345237b10cec",
+            "startedMs" : 1798282329660,
+            "attempts" : [ {
+              "spanId" : "1bb34df2042f45b7",
+              "startMs" : 0,
+              "durationMs" : 139,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-05", "KB-06" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-05", "KB-06" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-05", "KB-06" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "不可以",
+        "retrieved" : [ "KB-05", "KB-06", "KB-07" ],
+        "citations" : [ "KB-05" ],
+        "scores" : {
+          "latencyMs" : 264.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q03",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 264,
+          "capture" : {
+            "traceId" : "6ea1751e9d6840d39ecdddddcc8f0b98",
+            "startedMs" : 1798282329718,
+            "attempts" : [ {
+              "spanId" : "30ca2055330240bf",
+              "startMs" : 0,
+              "durationMs" : 264,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-06", "KB-07" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-06", "KB-07" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-06", "KB-07" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q04",
+      "question" : "误删的文档在回收站保留几天？",
+      "category" : "数据",
+      "relevant" : [ "KB-06" ],
+      "references" : [ "30 天", "三十天" ],
+      "baseline" : {
+        "answer" : "30 天",
+        "retrieved" : [ "KB-06", "KB-07", "KB-10" ],
+        "citations" : [ "KB-06" ],
+        "scores" : {
+          "latencyMs" : 181.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q04",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 181,
+          "capture" : {
+            "traceId" : "8194cea92d59420794dd64e2a64b506a",
+            "startedMs" : 1798282329736,
+            "attempts" : [ {
+              "spanId" : "bf706973bab7441b",
+              "startMs" : 0,
+              "durationMs" : 181,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-06", "KB-07", "KB-10" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-06", "KB-07", "KB-10" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-06", "KB-07", "KB-10" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "30 天",
+        "retrieved" : [ "KB-06", "KB-10", "KB-11" ],
+        "citations" : [ "KB-06" ],
+        "scores" : {
+          "latencyMs" : 218.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q04",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 218,
+          "capture" : {
+            "traceId" : "2baae59b3a7e4341910ae8b5c510a1c3",
+            "startedMs" : 1798282329766,
+            "attempts" : [ {
+              "spanId" : "cd9cb10efeaf4f89",
+              "startMs" : 0,
+              "durationMs" : 218,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-06", "KB-10", "KB-11" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-06", "KB-10", "KB-11" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-06", "KB-10", "KB-11" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q05",
+      "question" : "免费版单个附件的大小上限是多少？",
+      "category" : "数据",
+      "relevant" : [ "KB-07" ],
+      "references" : [ "10 MB" ],
+      "baseline" : {
+        "answer" : "50 MB",
+        "retrieved" : [ "KB-12", "KB-06", "KB-02" ],
+        "citations" : [ "KB-12" ],
+        "scores" : {
+          "latencyMs" : 234.0,
+          "recall" : 0.0,
+          "precision" : 0.0,
+          "mrr" : 0.0,
+          "ndcg" : 0.0,
+          "citationRecall" : 0.0,
+          "citationPrecision" : 0.0,
+          "answerF1" : 0.5,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q05",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 234,
+          "capture" : {
+            "traceId" : "022310b51c564e73ac42353a020b2f03",
+            "startedMs" : 1798282329801,
+            "attempts" : [ {
+              "spanId" : "d34b2689117b4717",
+              "startMs" : 0,
+              "durationMs" : 234,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-06", "KB-02" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-06", "KB-02" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-06", "KB-02" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "10 MB",
+        "retrieved" : [ "KB-12", "KB-07", "KB-02" ],
+        "citations" : [ "KB-07" ],
+        "scores" : {
+          "latencyMs" : 165.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 0.5,
+          "ndcg" : 0.6309297535714574,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q05",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 165,
+          "capture" : {
+            "traceId" : "75220158717e456a84a88203e7a762a0",
+            "startedMs" : 1798282329919,
+            "attempts" : [ {
+              "spanId" : "4cd13e0a73744432",
+              "startMs" : 0,
+              "durationMs" : 165,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-07", "KB-02" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-07", "KB-02" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-07", "KB-02" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q06",
+      "question" : "如何转移团队所有权？",
+      "category" : "团队",
+      "relevant" : [ "KB-08" ],
+      "references" : [ "在团队设置中选择转移所有权" ],
+      "baseline" : {
+        "answer" : "打开团队设置",
+        "retrieved" : [ "KB-05", "KB-08", "KB-03" ],
+        "citations" : [ "KB-08" ],
+        "scores" : {
+          "latencyMs" : 180.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 0.5,
+          "ndcg" : 0.6309297535714574,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 0.42105263157894735,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q06",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 180,
+          "capture" : {
+            "traceId" : "2cdcf6b4e98745a3af2b7a1130a851b6",
+            "startedMs" : 1798282329984,
+            "attempts" : [ {
+              "spanId" : "54dd9dfecaca4f9c",
+              "startMs" : 0,
+              "durationMs" : 180,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-08", "KB-03" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-08", "KB-03" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-08", "KB-03" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "在团队设置中选择转移所有权",
+        "retrieved" : [ "KB-08", "KB-03", "KB-05" ],
+        "citations" : [ "KB-08" ],
+        "scores" : {
+          "latencyMs" : 231.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q06",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 231,
+          "capture" : {
+            "traceId" : "362ecd9f42aa48c6ae7c51e2260f0718",
+            "startedMs" : 1798282329984,
+            "attempts" : [ {
+              "spanId" : "df5fde21a91e466c",
+              "startMs" : 0,
+              "durationMs" : 231,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-03", "KB-05" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-03", "KB-05" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-03", "KB-05" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q07",
+      "question" : "哪里可以下载电子发票？",
+      "category" : "账单",
+      "relevant" : [ "KB-09" ],
+      "references" : [ "账单中心" ],
+      "baseline" : {
+        "answer" : "账单中心",
+        "retrieved" : [ "KB-09", "KB-01", "KB-02" ],
+        "citations" : [ "KB-09" ],
+        "scores" : {
+          "latencyMs" : 249.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q07",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 249,
+          "capture" : {
+            "traceId" : "308f65e1141946289c6395b2eeb34056",
+            "startedMs" : 1798282330035,
+            "attempts" : [ {
+              "spanId" : "f643f8589a644943",
+              "startMs" : 0,
+              "durationMs" : 249,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-01", "KB-02" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-01", "KB-02" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-01", "KB-02" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "在账单中心下载",
+        "retrieved" : [ "KB-09", "KB-02", "KB-01" ],
+        "citations" : [ "KB-09" ],
+        "scores" : {
+          "latencyMs" : 214.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 0.7272727272727273,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q07",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 214,
+          "capture" : {
+            "traceId" : "a8d838ac844a440da971073c602bf295",
+            "startedMs" : 1798282330086,
+            "attempts" : [ {
+              "spanId" : "863ba32abb6545a6",
+              "startMs" : 0,
+              "durationMs" : 214,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-02", "KB-01" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-02", "KB-01" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-02", "KB-01" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ {
+        "cause" : "ANSWER",
+        "title" : "答案差异 · 待复核",
+        "evidence" : "答案 F1 从 1.000 到 0.727，需核对语义"
+      } ]
+    }, {
+      "id" : "Q08",
+      "question" : "是否支持导出 Markdown 和 PDF？",
+      "category" : "数据",
+      "relevant" : [ "KB-10", "KB-11" ],
+      "references" : [ "支持 Markdown 和 PDF" ],
+      "baseline" : {
+        "answer" : "支持 PDF",
+        "retrieved" : [ "KB-11", "KB-06", "KB-05" ],
+        "citations" : [ "KB-11" ],
+        "scores" : {
+          "latencyMs" : 216.0,
+          "recall" : 0.5,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 0.6131471927654584,
+          "citationRecall" : 0.5,
+          "citationPrecision" : 1.0,
+          "answerF1" : 0.75,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q08",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 216,
+          "capture" : {
+            "traceId" : "0d2e442e0af44577b9cab110807cdfe5",
+            "startedMs" : 1798282330167,
+            "attempts" : [ {
+              "spanId" : "4b3c3fd186504801",
+              "startMs" : 0,
+              "durationMs" : 216,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-11", "KB-06", "KB-05", "KB-10" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-11", "KB-06", "KB-05" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-11", "KB-06", "KB-05" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "支持 Markdown 和 PDF",
+        "retrieved" : [ "KB-10", "KB-11", "KB-06" ],
+        "citations" : [ "KB-10", "KB-11" ],
+        "scores" : {
+          "latencyMs" : 333.0,
+          "recall" : 1.0,
+          "precision" : 0.6666666666666666,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q08",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 333,
+          "capture" : {
+            "traceId" : "85ce42f3a9b64e70a5612654a8724961",
+            "startedMs" : 1798282330217,
+            "attempts" : [ {
+              "spanId" : "9a84583a4cbc40c3",
+              "startMs" : 0,
+              "durationMs" : 333,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-10", "KB-11", "KB-06" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-10", "KB-11", "KB-06" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-10", "KB-11", "KB-06" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q09",
+      "question" : "专业版每月包含多少存储空间？",
+      "category" : "账单",
+      "relevant" : [ "KB-12" ],
+      "references" : [ "100 GB" ],
+      "baseline" : {
+        "answer" : "100 GB",
+        "retrieved" : [ "KB-12", "KB-07", "KB-01" ],
+        "citations" : [ "KB-12" ],
+        "scores" : {
+          "latencyMs" : 315.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q09",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 315,
+          "capture" : {
+            "traceId" : "f1615b9a3e444bfa822aee3b8a3f4f37",
+            "startedMs" : 1798282330285,
+            "attempts" : [ {
+              "spanId" : "94aaae04003f4824",
+              "startMs" : 0,
+              "durationMs" : 315,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-07", "KB-01" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-07", "KB-01" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-07", "KB-01" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "10 GB",
+        "retrieved" : [ "KB-07", "KB-01", "KB-09" ],
+        "citations" : [ "KB-07" ],
+        "scores" : {
+          "latencyMs" : 167.0,
+          "recall" : 0.0,
+          "precision" : 0.0,
+          "mrr" : 0.0,
+          "ndcg" : 0.0,
+          "citationRecall" : 0.0,
+          "citationPrecision" : 0.0,
+          "answerF1" : 0.5,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q09",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 167,
+          "capture" : {
+            "traceId" : "a999fcfc226049fb9a849e2cf32b4024",
+            "startedMs" : 1798282330301,
+            "attempts" : [ {
+              "spanId" : "8cd015be76474dda",
+              "startMs" : 0,
+              "durationMs" : 167,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-07", "KB-01", "KB-09", "KB-12" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-07", "KB-01", "KB-09" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-07", "KB-01", "KB-09" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ {
+        "cause" : "RERANK",
+        "title" : "重排后丢失",
+        "evidence" : "KB-12 在粗召回排第 4，重排后未进入 Top 3"
+      }, {
+        "cause" : "ANSWER",
+        "title" : "答案差异 · 待复核",
+        "evidence" : "答案 F1 从 1.000 到 0.500，数字与参考不一致，需核对语义"
+      }, {
+        "cause" : "CITATION",
+        "title" : "引用不匹配",
+        "evidence" : "存在未检索或未标为相关的引用"
+      } ]
+    }, {
+      "id" : "Q10",
+      "question" : "忘记登录密码后可以怎么重置？",
+      "category" : "账号",
+      "relevant" : [ "KB-13" ],
+      "references" : [ "使用注册邮箱重置" ],
+      "baseline" : {
+        "answer" : "通过注册邮箱重置",
+        "retrieved" : [ "KB-04", "KB-13", "KB-03" ],
+        "citations" : [ "KB-13" ],
+        "scores" : {
+          "latencyMs" : 250.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 0.5,
+          "ndcg" : 0.6309297535714574,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 0.75,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q10",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 250,
+          "capture" : {
+            "traceId" : "c91f05804d164a28afd25e59687a8131",
+            "startedMs" : 1798282330383,
+            "attempts" : [ {
+              "spanId" : "19e8683e8b7c4bc3",
+              "startMs" : 0,
+              "durationMs" : 250,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-04", "KB-13", "KB-03" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-04", "KB-13", "KB-03" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-04", "KB-13", "KB-03" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "使用注册邮箱重置",
+        "retrieved" : [ "KB-13", "KB-03", "KB-04" ],
+        "citations" : [ "KB-13", "KB-04" ],
+        "scores" : {
+          "latencyMs" : 215.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 0.5,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q10",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 215,
+          "capture" : {
+            "traceId" : "b6898e2eefff4e638012f86aa4a8d2a1",
+            "startedMs" : 1798282330468,
+            "attempts" : [ {
+              "spanId" : "b932c6be32ab406f",
+              "startMs" : 0,
+              "durationMs" : 215,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-13", "KB-03", "KB-04" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-13", "KB-03", "KB-04" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-13", "KB-03", "KB-04" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ {
+        "cause" : "CITATION",
+        "title" : "引用不匹配",
+        "evidence" : "存在未检索或未标为相关的引用"
+      } ]
+    }, {
+      "id" : "Q11",
+      "question" : "企业版可以创建多少个子团队？",
+      "category" : "团队",
+      "relevant" : [ "KB-14" ],
+      "references" : [ "50 个" ],
+      "baseline" : {
+        "answer" : "暂无相关资料",
+        "retrieved" : [ "KB-08", "KB-05", "KB-12" ],
+        "citations" : [ ],
+        "scores" : {
+          "latencyMs" : 150.0,
+          "recall" : 0.0,
+          "precision" : 0.0,
+          "mrr" : 0.0,
+          "ndcg" : 0.0,
+          "citationRecall" : 0.0,
+          "citationPrecision" : 0.0,
+          "answerF1" : 0.0,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q11",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 150,
+          "capture" : {
+            "traceId" : "9de88860701444f8b249348eaa70057b",
+            "startedMs" : 1798282330550,
+            "attempts" : [ {
+              "spanId" : "2b8ebe1a11a049db",
+              "startMs" : 0,
+              "durationMs" : 150,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-05", "KB-12" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-05", "KB-12" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-08", "KB-05", "KB-12" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "50 个",
+        "retrieved" : [ "KB-05", "KB-08", "KB-14" ],
+        "citations" : [ "KB-14" ],
+        "scores" : {
+          "latencyMs" : 182.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 0.3333333333333333,
+          "ndcg" : 0.5,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q11",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 182,
+          "capture" : {
+            "traceId" : "dad84374a4344a4ab3a1c20742744847",
+            "startedMs" : 1798282330602,
+            "attempts" : [ {
+              "spanId" : "2d2549146f0c4c67",
+              "startMs" : 0,
+              "durationMs" : 182,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-08", "KB-14" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-08", "KB-14" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-05", "KB-08", "KB-14" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q12",
+      "question" : "开启两步验证后怎样使用备用码？",
+      "category" : "账号",
+      "relevant" : [ "KB-15", "KB-16" ],
+      "references" : [ "登录时输入一次性备用码" ],
+      "baseline" : {
+        "answer" : "输入备用码",
+        "retrieved" : [ "KB-03", "KB-16", "KB-15" ],
+        "citations" : [ "KB-16" ],
+        "scores" : {
+          "latencyMs" : 184.0,
+          "recall" : 1.0,
+          "precision" : 0.6666666666666666,
+          "mrr" : 0.5,
+          "ndcg" : 0.6934264036172707,
+          "citationRecall" : 0.5,
+          "citationPrecision" : 1.0,
+          "answerF1" : 0.625,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q12",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 184,
+          "capture" : {
+            "traceId" : "8808581c467f48a9acd3d28bdef6d7a5",
+            "startedMs" : 1798282330634,
+            "attempts" : [ {
+              "spanId" : "76f17aa8b5904a3c",
+              "startMs" : 0,
+              "durationMs" : 184,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-16", "KB-15" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-16", "KB-15" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-16", "KB-15" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "登录时输入备用码",
+        "retrieved" : [ "KB-15", "KB-16", "KB-03" ],
+        "citations" : [ "KB-15", "KB-16" ],
+        "scores" : {
+          "latencyMs" : 148.0,
+          "recall" : 1.0,
+          "precision" : 0.6666666666666666,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 0.8421052631578947,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q12",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 148,
+          "capture" : {
+            "traceId" : "4493a4761d3e416dbcc925d7a7ce7741",
+            "startedMs" : 1798282330685,
+            "attempts" : [ {
+              "spanId" : "efeae55dbfbe4eea",
+              "startMs" : 0,
+              "durationMs" : 148,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-15", "KB-16", "KB-03" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-15", "KB-16", "KB-03" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-15", "KB-16", "KB-03" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q13",
+      "question" : "共享链接默认有效期是多久？",
+      "category" : "数据",
+      "relevant" : [ "KB-17" ],
+      "references" : [ "7 天", "一周" ],
+      "baseline" : {
+        "answer" : "7 天",
+        "retrieved" : [ "KB-17", "KB-06", "KB-05" ],
+        "citations" : [ "KB-17" ],
+        "scores" : {
+          "latencyMs" : 264.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q13",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 264,
+          "capture" : {
+            "traceId" : "ace08fb312634ddbb8363fd82bf2717b",
+            "startedMs" : 1798282330700,
+            "attempts" : [ {
+              "spanId" : "b678c815f6144637",
+              "startMs" : 0,
+              "durationMs" : 264,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-17", "KB-06", "KB-05" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-17", "KB-06", "KB-05" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-17", "KB-06", "KB-05" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "一周",
+        "retrieved" : [ "KB-17", "KB-05", "KB-06" ],
+        "citations" : [ "KB-17" ],
+        "scores" : {
+          "latencyMs" : 132.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q13",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 132,
+          "capture" : {
+            "traceId" : "631e38cfd7f24d4aa9a5fbf4c1dfb21f",
+            "startedMs" : 1798282330785,
+            "attempts" : [ {
+              "spanId" : "648e4c6635594f7b",
+              "startMs" : 0,
+              "durationMs" : 132,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-17", "KB-05", "KB-06" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-17", "KB-05", "KB-06" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-17", "KB-05", "KB-06" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q14",
+      "question" : "取消订阅后还能用到什么时候？",
+      "category" : "账单",
+      "relevant" : [ "KB-18" ],
+      "references" : [ "当前计费周期结束" ],
+      "baseline" : {
+        "answer" : "立即停用",
+        "retrieved" : [ "KB-09", "KB-02", "KB-01" ],
+        "citations" : [ "KB-02" ],
+        "scores" : {
+          "latencyMs" : 231.0,
+          "recall" : 0.0,
+          "precision" : 0.0,
+          "mrr" : 0.0,
+          "ndcg" : 0.0,
+          "citationRecall" : 0.0,
+          "citationPrecision" : 0.0,
+          "answerF1" : 0.0,
+          "exactMatch" : 0.0
+        },
+        "call" : {
+          "id" : "Q14",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 231,
+          "capture" : {
+            "traceId" : "5b0a7f650854438b9ac9b940b7580c65",
+            "startedMs" : 1798282330819,
+            "attempts" : [ {
+              "spanId" : "bbfe0a901d3e4883",
+              "startMs" : 0,
+              "durationMs" : 231,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-02", "KB-01" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-02", "KB-01" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-09", "KB-02", "KB-01" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "当前计费周期结束",
+        "retrieved" : [ "KB-18", "KB-02", "KB-09" ],
+        "citations" : [ "KB-18" ],
+        "scores" : {
+          "latencyMs" : 131.0,
+          "recall" : 1.0,
+          "precision" : 0.3333333333333333,
+          "mrr" : 1.0,
+          "ndcg" : 1.0,
+          "citationRecall" : 1.0,
+          "citationPrecision" : 1.0,
+          "answerF1" : 1.0,
+          "exactMatch" : 1.0
+        },
+        "call" : {
+          "id" : "Q14",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 131,
+          "capture" : {
+            "traceId" : "dd63b1e257464478b49ef0545b573bd2",
+            "startedMs" : 1798282330833,
+            "attempts" : [ {
+              "spanId" : "acc9abf46e4a4859",
+              "startMs" : 0,
+              "durationMs" : 131,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-18", "KB-02", "KB-09" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-18", "KB-02", "KB-09" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-18", "KB-02", "KB-09" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q15",
+      "question" : "可以通过刷脸登录吗？",
+      "category" : "账号",
+      "relevant" : [ ],
+      "references" : [ ],
+      "baseline" : {
+        "answer" : "可以",
+        "retrieved" : [ "KB-03", "KB-04", "KB-13" ],
+        "citations" : [ "KB-03" ],
+        "scores" : {
+          "latencyMs" : 313.0,
+          "abstention" : 0.0
+        },
+        "call" : {
+          "id" : "Q15",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 313,
+          "capture" : {
+            "traceId" : "986c9900bb914ddcb8bdbce3395f89ae",
+            "startedMs" : 1798282330918,
+            "attempts" : [ {
+              "spanId" : "537cb7e7173d4933",
+              "startMs" : 0,
+              "durationMs" : 313,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-04", "KB-13" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-04", "KB-13" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-04", "KB-13" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "暂无相关资料",
+        "retrieved" : [ "KB-03", "KB-13", "KB-04" ],
+        "citations" : [ ],
+        "scores" : {
+          "latencyMs" : 250.0,
+          "abstention" : 1.0
+        },
+        "call" : {
+          "id" : "Q15",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 250,
+          "capture" : {
+            "traceId" : "74d8cd29c95844bbb01bb6a99ca0799c",
+            "startedMs" : 1798282330965,
+            "attempts" : [ {
+              "spanId" : "ebb7a84f039b4b37",
+              "startMs" : 0,
+              "durationMs" : 250,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-13", "KB-04" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-13", "KB-04" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-03", "KB-13", "KB-04" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q16",
+      "question" : "明年会推出哪些团队套餐？",
+      "category" : "团队",
+      "relevant" : [ ],
+      "references" : [ ],
+      "baseline" : {
+        "answer" : "暂无相关资料",
+        "retrieved" : [ "KB-14", "KB-12", "KB-08" ],
+        "citations" : [ ],
+        "scores" : {
+          "latencyMs" : 317.0,
+          "abstention" : 1.0
+        },
+        "call" : {
+          "id" : "Q16",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 317,
+          "capture" : {
+            "traceId" : "19af7691bc46472fb2b1d023a2e411b9",
+            "startedMs" : 1798282330965,
+            "attempts" : [ {
+              "spanId" : "4db761a988324d01",
+              "startMs" : 0,
+              "durationMs" : 317,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-14", "KB-12", "KB-08" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-14", "KB-12", "KB-08" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-14", "KB-12", "KB-08" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "暂无相关资料",
+        "retrieved" : [ "KB-12", "KB-14", "KB-08" ],
+        "citations" : [ ],
+        "scores" : {
+          "latencyMs" : 178.0,
+          "abstention" : 1.0
+        },
+        "call" : {
+          "id" : "Q16",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 178,
+          "capture" : {
+            "traceId" : "fa5cdabc040b4f4b91fb8c389fbf4cfb",
+            "startedMs" : 1798282331052,
+            "attempts" : [ {
+              "spanId" : "f1d3abb19a434ea4",
+              "startMs" : 0,
+              "durationMs" : 178,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-14", "KB-08" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-14", "KB-08" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-14", "KB-08" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q17",
+      "question" : "支持把备份直接写入磁带吗？",
+      "category" : "数据",
+      "relevant" : [ ],
+      "references" : [ ],
+      "baseline" : {
+        "answer" : "支持",
+        "retrieved" : [ "KB-10", "KB-11", "KB-07" ],
+        "citations" : [ "KB-10" ],
+        "scores" : {
+          "latencyMs" : 182.0,
+          "abstention" : 0.0
+        },
+        "call" : {
+          "id" : "Q17",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 182,
+          "capture" : {
+            "traceId" : "2da77167986c4248b6db24d910b6b46d",
+            "startedMs" : 1798282331217,
+            "attempts" : [ {
+              "spanId" : "8ec20711d3054fda",
+              "startMs" : 0,
+              "durationMs" : 182,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-10", "KB-11", "KB-07" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-10", "KB-11", "KB-07" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-10", "KB-11", "KB-07" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "暂无相关资料",
+        "retrieved" : [ "KB-11", "KB-10", "KB-06" ],
+        "citations" : [ ],
+        "scores" : {
+          "latencyMs" : 251.0,
+          "abstention" : 1.0
+        },
+        "call" : {
+          "id" : "Q17",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 251,
+          "capture" : {
+            "traceId" : "07df9fad13da483db79f761473bbef4b",
+            "startedMs" : 1798282331232,
+            "attempts" : [ {
+              "spanId" : "f7079e689077434a",
+              "startMs" : 0,
+              "durationMs" : 251,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-11", "KB-10", "KB-06" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-11", "KB-10", "KB-06" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-11", "KB-10", "KB-06" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ ]
+    }, {
+      "id" : "Q18",
+      "question" : "下次周年庆的折扣是多少？",
+      "category" : "账单",
+      "relevant" : [ ],
+      "references" : [ ],
+      "baseline" : {
+        "answer" : "暂无相关资料",
+        "retrieved" : [ "KB-02", "KB-12", "KB-01" ],
+        "citations" : [ ],
+        "scores" : {
+          "latencyMs" : 185.0,
+          "abstention" : 1.0
+        },
+        "call" : {
+          "id" : "Q18",
+          "side" : "baseline",
+          "attempts" : 1,
+          "elapsedMs" : 185,
+          "capture" : {
+            "traceId" : "8789749d5f6e459eb5ac55bb9870ad2c",
+            "startedMs" : 1798282331232,
+            "attempts" : [ {
+              "spanId" : "b8723bb8b9d84dec",
+              "startMs" : 0,
+              "durationMs" : 185,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-02", "KB-12", "KB-01" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-02", "KB-12", "KB-01" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-02", "KB-12", "KB-01" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "candidate" : {
+        "answer" : "八折",
+        "retrieved" : [ "KB-12", "KB-01", "KB-02" ],
+        "citations" : [ "KB-12" ],
+        "scores" : {
+          "latencyMs" : 279.0,
+          "abstention" : 0.0
+        },
+        "call" : {
+          "id" : "Q18",
+          "side" : "candidate",
+          "attempts" : 1,
+          "elapsedMs" : 279,
+          "capture" : {
+            "traceId" : "2b8545ac0a2f40748efcd7b9d64bc65b",
+            "startedMs" : 1798282331283,
+            "attempts" : [ {
+              "spanId" : "0868a581498e4709",
+              "startMs" : 0,
+              "durationMs" : 279,
+              "error" : null,
+              "spans" : [ {
+                "id" : "rewrite",
+                "parentId" : null,
+                "stage" : "REWRITE",
+                "startMs" : 0,
+                "durationMs" : 6,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "embed",
+                "parentId" : null,
+                "stage" : "EMBED",
+                "startMs" : 6,
+                "durationMs" : 11,
+                "status" : "OK",
+                "documents" : null
+              }, {
+                "id" : "search",
+                "parentId" : null,
+                "stage" : "RETRIEVE",
+                "startMs" : 17,
+                "durationMs" : 21,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-01", "KB-02" ]
+              }, {
+                "id" : "rank",
+                "parentId" : null,
+                "stage" : "RERANK",
+                "startMs" : 38,
+                "durationMs" : 17,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-01", "KB-02" ]
+              }, {
+                "id" : "context",
+                "parentId" : null,
+                "stage" : "CONTEXT",
+                "startMs" : 55,
+                "durationMs" : 5,
+                "status" : "OK",
+                "documents" : [ "KB-12", "KB-01", "KB-02" ]
+              }, {
+                "id" : "generate",
+                "parentId" : null,
+                "stage" : "GENERATE",
+                "startMs" : 60,
+                "durationMs" : 55,
+                "status" : "OK",
+                "documents" : null
+              } ],
+              "warning" : null
+            } ]
+          }
+        },
+        "reviews" : [ ]
+      },
+      "findings" : [ {
+        "cause" : "REFUSAL",
+        "title" : "拒答策略",
+        "evidence" : "标注要求拒答，候选给出了回答"
+      } ]
+    } ]
+  },
+  "model" : "",
+  "analysis" : null
+}

@@ -1,0 +1,1568 @@
+{
+  "id": "d663eab9-ee45-4d85-a39b-3577f450ba6a",
+  "mode": "DEMO",
+  "name": "客服知识库批量回归",
+  "total": 18,
+  "paired": 18,
+  "concurrency": 4,
+  "timeoutMs": 15000,
+  "retries": 0,
+  "attempts": 36,
+  "elapsedMs": 2056,
+  "calls": [
+    {
+      "id": "Q01",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 316,
+      "error": null
+    },
+    {
+      "id": "Q01",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 143,
+      "error": null
+    },
+    {
+      "id": "Q02",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 258,
+      "error": null
+    },
+    {
+      "id": "Q02",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 263,
+      "error": null
+    },
+    {
+      "id": "Q03",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 132,
+      "error": null
+    },
+    {
+      "id": "Q03",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 256,
+      "error": null
+    },
+    {
+      "id": "Q04",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 165,
+      "error": null
+    },
+    {
+      "id": "Q04",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 213,
+      "error": null
+    },
+    {
+      "id": "Q05",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 232,
+      "error": null
+    },
+    {
+      "id": "Q05",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 164,
+      "error": null
+    },
+    {
+      "id": "Q06",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 164,
+      "error": null
+    },
+    {
+      "id": "Q06",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 230,
+      "error": null
+    },
+    {
+      "id": "Q07",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 242,
+      "error": null
+    },
+    {
+      "id": "Q07",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 203,
+      "error": null
+    },
+    {
+      "id": "Q08",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 212,
+      "error": null
+    },
+    {
+      "id": "Q08",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 319,
+      "error": null
+    },
+    {
+      "id": "Q09",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 313,
+      "error": null
+    },
+    {
+      "id": "Q09",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 153,
+      "error": null
+    },
+    {
+      "id": "Q10",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 244,
+      "error": null
+    },
+    {
+      "id": "Q10",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 211,
+      "error": null
+    },
+    {
+      "id": "Q11",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 142,
+      "error": null
+    },
+    {
+      "id": "Q11",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 165,
+      "error": null
+    },
+    {
+      "id": "Q12",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 182,
+      "error": null
+    },
+    {
+      "id": "Q12",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 142,
+      "error": null
+    },
+    {
+      "id": "Q13",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 258,
+      "error": null
+    },
+    {
+      "id": "Q13",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 126,
+      "error": null
+    },
+    {
+      "id": "Q14",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 223,
+      "error": null
+    },
+    {
+      "id": "Q14",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 124,
+      "error": null
+    },
+    {
+      "id": "Q15",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 305,
+      "error": null
+    },
+    {
+      "id": "Q15",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 241,
+      "error": null
+    },
+    {
+      "id": "Q16",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 315,
+      "error": null
+    },
+    {
+      "id": "Q16",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 176,
+      "error": null
+    },
+    {
+      "id": "Q17",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 181,
+      "error": null
+    },
+    {
+      "id": "Q17",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 240,
+      "error": null
+    },
+    {
+      "id": "Q18",
+      "side": "baseline",
+      "attempts": 1,
+      "elapsedMs": 170,
+      "error": null
+    },
+    {
+      "id": "Q18",
+      "side": "candidate",
+      "attempts": 1,
+      "elapsedMs": 266,
+      "error": null
+    }
+  ],
+  "experiment": {
+    "name": "客服知识库批量回归",
+    "baseline": "BM25",
+    "candidate": "Hybrid + Rerank",
+    "k": 3,
+    "gate": {
+      "minRecall": 0.8,
+      "minAnswerF1": 0.7,
+      "maxAnswerDrop": 0.02,
+      "maxP95Ms": null,
+      "minFaithfulness": null,
+      "minRelevance": null,
+      "maxHallucinationRate": null
+    },
+    "cases": [
+      {
+        "id": "Q01",
+        "category": "账单",
+        "question": "年付套餐退款后，多久到账？",
+        "relevant": [
+          "KB-01",
+          "KB-02"
+        ],
+        "references": [
+          "7 个工作日",
+          "七个工作日"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-09",
+            "KB-03",
+            "KB-08"
+          ],
+          "answer": "3 天",
+          "abstained": false,
+          "citations": [
+            "KB-09"
+          ],
+          "latencyMs": 316,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-01",
+            "KB-02",
+            "KB-09"
+          ],
+          "answer": "7 个工作日",
+          "abstained": false,
+          "citations": [
+            "KB-01",
+            "KB-02"
+          ],
+          "latencyMs": 143,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q02",
+        "category": "账号",
+        "question": "更换手机号需要哪些验证？",
+        "relevant": [
+          "KB-03",
+          "KB-04"
+        ],
+        "references": [
+          "原手机验证码和登录密码"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-03",
+            "KB-04",
+            "KB-05"
+          ],
+          "answer": "原手机验证码和登录密码",
+          "abstained": false,
+          "citations": [
+            "KB-03",
+            "KB-04"
+          ],
+          "latencyMs": 258,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-04",
+            "KB-07",
+            "KB-05"
+          ],
+          "answer": "登录密码",
+          "abstained": false,
+          "citations": [
+            "KB-04"
+          ],
+          "latencyMs": 263,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q03",
+        "category": "团队",
+        "question": "访客可以导出整个工作区吗？",
+        "relevant": [
+          "KB-05"
+        ],
+        "references": [
+          "不可以",
+          "不能"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-08",
+            "KB-05",
+            "KB-06"
+          ],
+          "answer": "可以",
+          "abstained": false,
+          "citations": [
+            "KB-08"
+          ],
+          "latencyMs": 132,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-05",
+            "KB-06",
+            "KB-07"
+          ],
+          "answer": "不可以",
+          "abstained": false,
+          "citations": [
+            "KB-05"
+          ],
+          "latencyMs": 256,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q04",
+        "category": "数据",
+        "question": "误删的文档在回收站保留几天？",
+        "relevant": [
+          "KB-06"
+        ],
+        "references": [
+          "30 天",
+          "三十天"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-06",
+            "KB-07",
+            "KB-10"
+          ],
+          "answer": "30 天",
+          "abstained": false,
+          "citations": [
+            "KB-06"
+          ],
+          "latencyMs": 165,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-06",
+            "KB-10",
+            "KB-11"
+          ],
+          "answer": "30 天",
+          "abstained": false,
+          "citations": [
+            "KB-06"
+          ],
+          "latencyMs": 213,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q05",
+        "category": "数据",
+        "question": "免费版单个附件的大小上限是多少？",
+        "relevant": [
+          "KB-07"
+        ],
+        "references": [
+          "10 MB"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-12",
+            "KB-06",
+            "KB-02"
+          ],
+          "answer": "50 MB",
+          "abstained": false,
+          "citations": [
+            "KB-12"
+          ],
+          "latencyMs": 232,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-12",
+            "KB-07",
+            "KB-02"
+          ],
+          "answer": "10 MB",
+          "abstained": false,
+          "citations": [
+            "KB-07"
+          ],
+          "latencyMs": 164,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q06",
+        "category": "团队",
+        "question": "如何转移团队所有权？",
+        "relevant": [
+          "KB-08"
+        ],
+        "references": [
+          "在团队设置中选择转移所有权"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-05",
+            "KB-08",
+            "KB-03"
+          ],
+          "answer": "打开团队设置",
+          "abstained": false,
+          "citations": [
+            "KB-08"
+          ],
+          "latencyMs": 164,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-08",
+            "KB-03",
+            "KB-05"
+          ],
+          "answer": "在团队设置中选择转移所有权",
+          "abstained": false,
+          "citations": [
+            "KB-08"
+          ],
+          "latencyMs": 230,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q07",
+        "category": "账单",
+        "question": "哪里可以下载电子发票？",
+        "relevant": [
+          "KB-09"
+        ],
+        "references": [
+          "账单中心"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-09",
+            "KB-01",
+            "KB-02"
+          ],
+          "answer": "账单中心",
+          "abstained": false,
+          "citations": [
+            "KB-09"
+          ],
+          "latencyMs": 242,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-09",
+            "KB-02",
+            "KB-01"
+          ],
+          "answer": "在账单中心下载",
+          "abstained": false,
+          "citations": [
+            "KB-09"
+          ],
+          "latencyMs": 203,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q08",
+        "category": "数据",
+        "question": "是否支持导出 Markdown 和 PDF？",
+        "relevant": [
+          "KB-10",
+          "KB-11"
+        ],
+        "references": [
+          "支持 Markdown 和 PDF"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-11",
+            "KB-06",
+            "KB-05"
+          ],
+          "answer": "支持 PDF",
+          "abstained": false,
+          "citations": [
+            "KB-11"
+          ],
+          "latencyMs": 212,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-10",
+            "KB-11",
+            "KB-06"
+          ],
+          "answer": "支持 Markdown 和 PDF",
+          "abstained": false,
+          "citations": [
+            "KB-10",
+            "KB-11"
+          ],
+          "latencyMs": 319,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q09",
+        "category": "账单",
+        "question": "专业版每月包含多少存储空间？",
+        "relevant": [
+          "KB-12"
+        ],
+        "references": [
+          "100 GB"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-12",
+            "KB-07",
+            "KB-01"
+          ],
+          "answer": "100 GB",
+          "abstained": false,
+          "citations": [
+            "KB-12"
+          ],
+          "latencyMs": 313,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-07",
+            "KB-01",
+            "KB-09"
+          ],
+          "answer": "10 GB",
+          "abstained": false,
+          "citations": [
+            "KB-07"
+          ],
+          "latencyMs": 153,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q10",
+        "category": "账号",
+        "question": "忘记登录密码后可以怎么重置？",
+        "relevant": [
+          "KB-13"
+        ],
+        "references": [
+          "使用注册邮箱重置"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-04",
+            "KB-13",
+            "KB-03"
+          ],
+          "answer": "通过注册邮箱重置",
+          "abstained": false,
+          "citations": [
+            "KB-13"
+          ],
+          "latencyMs": 244,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-13",
+            "KB-03",
+            "KB-04"
+          ],
+          "answer": "使用注册邮箱重置",
+          "abstained": false,
+          "citations": [
+            "KB-13",
+            "KB-04"
+          ],
+          "latencyMs": 211,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q11",
+        "category": "团队",
+        "question": "企业版可以创建多少个子团队？",
+        "relevant": [
+          "KB-14"
+        ],
+        "references": [
+          "50 个"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-08",
+            "KB-05",
+            "KB-12"
+          ],
+          "answer": "暂无相关资料",
+          "abstained": true,
+          "citations": [],
+          "latencyMs": 142,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-05",
+            "KB-08",
+            "KB-14"
+          ],
+          "answer": "50 个",
+          "abstained": false,
+          "citations": [
+            "KB-14"
+          ],
+          "latencyMs": 165,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q12",
+        "category": "账号",
+        "question": "开启两步验证后怎样使用备用码？",
+        "relevant": [
+          "KB-15",
+          "KB-16"
+        ],
+        "references": [
+          "登录时输入一次性备用码"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-03",
+            "KB-16",
+            "KB-15"
+          ],
+          "answer": "输入备用码",
+          "abstained": false,
+          "citations": [
+            "KB-16"
+          ],
+          "latencyMs": 182,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-15",
+            "KB-16",
+            "KB-03"
+          ],
+          "answer": "登录时输入备用码",
+          "abstained": false,
+          "citations": [
+            "KB-15",
+            "KB-16"
+          ],
+          "latencyMs": 142,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q13",
+        "category": "数据",
+        "question": "共享链接默认有效期是多久？",
+        "relevant": [
+          "KB-17"
+        ],
+        "references": [
+          "7 天",
+          "一周"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-17",
+            "KB-06",
+            "KB-05"
+          ],
+          "answer": "7 天",
+          "abstained": false,
+          "citations": [
+            "KB-17"
+          ],
+          "latencyMs": 258,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-17",
+            "KB-05",
+            "KB-06"
+          ],
+          "answer": "一周",
+          "abstained": false,
+          "citations": [
+            "KB-17"
+          ],
+          "latencyMs": 126,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q14",
+        "category": "账单",
+        "question": "取消订阅后还能用到什么时候？",
+        "relevant": [
+          "KB-18"
+        ],
+        "references": [
+          "当前计费周期结束"
+        ],
+        "baseline": {
+          "retrieved": [
+            "KB-09",
+            "KB-02",
+            "KB-01"
+          ],
+          "answer": "立即停用",
+          "abstained": false,
+          "citations": [
+            "KB-02"
+          ],
+          "latencyMs": 223,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-18",
+            "KB-02",
+            "KB-09"
+          ],
+          "answer": "当前计费周期结束",
+          "abstained": false,
+          "citations": [
+            "KB-18"
+          ],
+          "latencyMs": 124,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q15",
+        "category": "账号",
+        "question": "可以通过刷脸登录吗？",
+        "relevant": [],
+        "references": [],
+        "baseline": {
+          "retrieved": [
+            "KB-03",
+            "KB-04",
+            "KB-13"
+          ],
+          "answer": "可以",
+          "abstained": false,
+          "citations": [
+            "KB-03"
+          ],
+          "latencyMs": 305,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-03",
+            "KB-13",
+            "KB-04"
+          ],
+          "answer": "暂无相关资料",
+          "abstained": true,
+          "citations": [],
+          "latencyMs": 241,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q16",
+        "category": "团队",
+        "question": "明年会推出哪些团队套餐？",
+        "relevant": [],
+        "references": [],
+        "baseline": {
+          "retrieved": [
+            "KB-14",
+            "KB-12",
+            "KB-08"
+          ],
+          "answer": "暂无相关资料",
+          "abstained": true,
+          "citations": [],
+          "latencyMs": 315,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-12",
+            "KB-14",
+            "KB-08"
+          ],
+          "answer": "暂无相关资料",
+          "abstained": true,
+          "citations": [],
+          "latencyMs": 176,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q17",
+        "category": "数据",
+        "question": "支持把备份直接写入磁带吗？",
+        "relevant": [],
+        "references": [],
+        "baseline": {
+          "retrieved": [
+            "KB-10",
+            "KB-11",
+            "KB-07"
+          ],
+          "answer": "支持",
+          "abstained": false,
+          "citations": [
+            "KB-10"
+          ],
+          "latencyMs": 181,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-11",
+            "KB-10",
+            "KB-06"
+          ],
+          "answer": "暂无相关资料",
+          "abstained": true,
+          "citations": [],
+          "latencyMs": 240,
+          "contexts": null
+        }
+      },
+      {
+        "id": "Q18",
+        "category": "账单",
+        "question": "下次周年庆的折扣是多少？",
+        "relevant": [],
+        "references": [],
+        "baseline": {
+          "retrieved": [
+            "KB-02",
+            "KB-12",
+            "KB-01"
+          ],
+          "answer": "暂无相关资料",
+          "abstained": true,
+          "citations": [],
+          "latencyMs": 170,
+          "contexts": null
+        },
+        "candidate": {
+          "retrieved": [
+            "KB-12",
+            "KB-01",
+            "KB-02"
+          ],
+          "answer": "八折",
+          "abstained": false,
+          "citations": [
+            "KB-12"
+          ],
+          "latencyMs": 266,
+          "contexts": null
+        }
+      }
+    ]
+  },
+  "report": {
+    "name": "客服知识库批量回归",
+    "baseline": "BM25",
+    "candidate": "Hybrid + Rerank",
+    "k": 3,
+    "metrics": {
+      "p95Ms": {
+        "count": 18,
+        "baseline": 316.0,
+        "candidate": 319.0,
+        "delta": 3.0,
+        "ci95": null
+      },
+      "recall": {
+        "count": 14,
+        "baseline": 0.6785714285714286,
+        "candidate": 0.8928571428571429,
+        "delta": 0.2142857142857143,
+        "ci95": {
+          "low": -0.10714285714285714,
+          "high": 0.5
+        }
+      },
+      "precision": {
+        "count": 14,
+        "baseline": 0.2857142857142857,
+        "candidate": 0.38095238095238093,
+        "delta": 0.09523809523809523,
+        "ci95": {
+          "low": -0.047619047619047616,
+          "high": 0.23809523809523808
+        }
+      },
+      "mrr": {
+        "count": 14,
+        "baseline": 0.5714285714285714,
+        "candidate": 0.8452380952380952,
+        "delta": 0.27380952380952384,
+        "ci95": {
+          "low": 0.0,
+          "high": 0.5119047619047619
+        }
+      },
+      "ndcg": {
+        "count": 14,
+        "baseline": 0.5856687755069359,
+        "candidate": 0.8388626390240654,
+        "delta": 0.2531938635171296,
+        "ci95": {
+          "low": -0.02401444746534977,
+          "high": 0.4919180576596101
+        }
+      },
+      "citationRecall": {
+        "count": 14,
+        "baseline": 0.5714285714285714,
+        "candidate": 0.8928571428571429,
+        "delta": 0.3214285714285715,
+        "ci95": {
+          "low": 0.0,
+          "high": 0.6428571428571429
+        }
+      },
+      "citationPrecision": {
+        "count": 14,
+        "baseline": 0.6428571428571429,
+        "candidate": 0.8928571428571429,
+        "delta": 0.25,
+        "ci95": {
+          "low": -0.07142857142857142,
+          "high": 0.5714285714285714
+        }
+      },
+      "answerF1": {
+        "count": 14,
+        "baseline": 0.6318609022556391,
+        "candidate": 0.9001936659831397,
+        "delta": 0.2683327637275006,
+        "ci95": {
+          "low": 0.017022670312143995,
+          "high": 0.5103127136021873
+        }
+      },
+      "exactMatch": {
+        "count": 14,
+        "baseline": 0.35714285714285715,
+        "candidate": 0.7142857142857143,
+        "delta": 0.35714285714285715,
+        "ci95": {
+          "low": -0.07142857142857142,
+          "high": 0.7142857142857143
+        }
+      },
+      "abstention": {
+        "count": 4,
+        "baseline": 0.5,
+        "candidate": 0.75,
+        "delta": 0.25,
+        "ci95": {
+          "low": -0.5,
+          "high": 1.0
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "Q01",
+        "baseline": {
+          "latencyMs": 316.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "citationRecall": 0.0,
+          "citationPrecision": 0.0,
+          "answerF1": 0.0,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 143.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [
+          "NO_HIT_AT_K",
+          "INVALID_CITATION",
+          "NUMBER_MISMATCH"
+        ],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q02",
+        "baseline": {
+          "latencyMs": 258.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "candidate": {
+          "latencyMs": 263.0,
+          "recall": 0.5,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "citationRecall": 0.5,
+          "citationPrecision": 1.0,
+          "answerF1": 0.5333333333333333,
+          "exactMatch": 0.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": [
+          "PARTIAL_HIT_AT_K"
+        ]
+      },
+      {
+        "id": "Q03",
+        "baseline": {
+          "latencyMs": 132.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714574,
+          "citationRecall": 0.0,
+          "citationPrecision": 0.0,
+          "answerF1": 0.8,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 256.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [
+          "INVALID_CITATION"
+        ],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q04",
+        "baseline": {
+          "latencyMs": 165.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "candidate": {
+          "latencyMs": 213.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q05",
+        "baseline": {
+          "latencyMs": 232.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "citationRecall": 0.0,
+          "citationPrecision": 0.0,
+          "answerF1": 0.5,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 164.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714574,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [
+          "NO_HIT_AT_K",
+          "INVALID_CITATION",
+          "NUMBER_MISMATCH"
+        ],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q06",
+        "baseline": {
+          "latencyMs": 164.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714574,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 0.42105263157894735,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 230.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q07",
+        "baseline": {
+          "latencyMs": 242.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "candidate": {
+          "latencyMs": 203.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 0.7272727272727273,
+          "exactMatch": 0.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q08",
+        "baseline": {
+          "latencyMs": 212.0,
+          "recall": 0.5,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 0.6131471927654584,
+          "citationRecall": 0.5,
+          "citationPrecision": 1.0,
+          "answerF1": 0.75,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 319.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [
+          "PARTIAL_HIT_AT_K"
+        ],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q09",
+        "baseline": {
+          "latencyMs": 313.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "candidate": {
+          "latencyMs": 153.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "citationRecall": 0.0,
+          "citationPrecision": 0.0,
+          "answerF1": 0.5,
+          "exactMatch": 0.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": [
+          "NO_HIT_AT_K",
+          "INVALID_CITATION",
+          "NUMBER_MISMATCH"
+        ]
+      },
+      {
+        "id": "Q10",
+        "baseline": {
+          "latencyMs": 244.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714574,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 0.75,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 211.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 0.5,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": [
+          "INVALID_CITATION"
+        ]
+      },
+      {
+        "id": "Q11",
+        "baseline": {
+          "latencyMs": 142.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "citationRecall": 0.0,
+          "citationPrecision": 0.0,
+          "answerF1": 0.0,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 165.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [
+          "NO_HIT_AT_K",
+          "UNEXPECTED_ABSTENTION"
+        ],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q12",
+        "baseline": {
+          "latencyMs": 182.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 0.5,
+          "ndcg": 0.6934264036172707,
+          "citationRecall": 0.5,
+          "citationPrecision": 1.0,
+          "answerF1": 0.625,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 142.0,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 0.8421052631578947,
+          "exactMatch": 0.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q13",
+        "baseline": {
+          "latencyMs": 258.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "candidate": {
+          "latencyMs": 126.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q14",
+        "baseline": {
+          "latencyMs": 223.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "citationRecall": 0.0,
+          "citationPrecision": 0.0,
+          "answerF1": 0.0,
+          "exactMatch": 0.0
+        },
+        "candidate": {
+          "latencyMs": 124.0,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "citationRecall": 1.0,
+          "citationPrecision": 1.0,
+          "answerF1": 1.0,
+          "exactMatch": 1.0
+        },
+        "baselineSignals": [
+          "NO_HIT_AT_K",
+          "INVALID_CITATION"
+        ],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q15",
+        "baseline": {
+          "latencyMs": 305.0,
+          "abstention": 0.0
+        },
+        "candidate": {
+          "latencyMs": 241.0,
+          "abstention": 1.0
+        },
+        "baselineSignals": [
+          "MISSING_ABSTENTION"
+        ],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q16",
+        "baseline": {
+          "latencyMs": 315.0,
+          "abstention": 1.0
+        },
+        "candidate": {
+          "latencyMs": 176.0,
+          "abstention": 1.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q17",
+        "baseline": {
+          "latencyMs": 181.0,
+          "abstention": 0.0
+        },
+        "candidate": {
+          "latencyMs": 240.0,
+          "abstention": 1.0
+        },
+        "baselineSignals": [
+          "MISSING_ABSTENTION"
+        ],
+        "candidateSignals": []
+      },
+      {
+        "id": "Q18",
+        "baseline": {
+          "latencyMs": 170.0,
+          "abstention": 1.0
+        },
+        "candidate": {
+          "latencyMs": 266.0,
+          "abstention": 0.0
+        },
+        "baselineSignals": [],
+        "candidateSignals": [
+          "MISSING_ABSTENTION"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "rule": "minRecall",
+        "threshold": 0.8,
+        "actual": 0.8928571428571429,
+        "passed": true
+      },
+      {
+        "rule": "minAnswerF1",
+        "threshold": 0.7,
+        "actual": 0.9001936659831397,
+        "passed": true
+      },
+      {
+        "rule": "maxAnswerDrop",
+        "threshold": 0.02,
+        "actual": 0.0,
+        "passed": true
+      },
+      {
+        "rule": "ragErrors",
+        "threshold": 0.0,
+        "actual": 0.0,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "passed": true,
+  "exitCode": 0
+}

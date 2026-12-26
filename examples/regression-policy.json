@@ -1,0 +1,7 @@
+{
+  "rules": [
+    {"metric": "recall", "limit": 0.8, "maxRegression": 0.02},
+    {"metric": "answerF1", "limit": 0.7, "maxRegression": 0.02},
+    {"metric": "ndcg", "maxRegression": 0.03}
+  ]
+}

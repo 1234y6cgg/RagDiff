@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>批量评测 · RagDiff</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="batch.css">
+  <script defer src="analytics.js"></script>
+  <script defer src="batch.js"></script>
+  <script src="session.js"></script>
+</head>
+<body>
+<header><div class="wrap line">
+  <a class="brand" href="/"><img src="mark.svg" width="34" alt="">RagDiff</a>
+  <span class="subtitle">RAG 回归评估　v1.0</span>
+  <nav><a class="batchLink" href="/insights.html">链路诊断</a><a class="batchLink" href="/monitor.html">质量监控</a><a class="batchLink" href="/datasets.html">数据集</a><a href="/costs.html">评测费用</a><a href="/history.html">实验历史</a><a href="/">评估看板</a><a href="/examples/suite.json" download>下载题集模板 ↓</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><h1>批量评测</h1><div class="meta">自动请求基线与候选接口，按题配对后检查质量门槛。</div></div>
+    <button id="help">接口约定</button>
+  </div>
+  <div role="alert" id="error" hidden></div>
+  <section id="queue" class="box" hidden>
+    <div class="line heading"><h2>任务队列 <small id="queueCount"></small></h2>
+      <span class="sub" id="queueHint">Redis 调度 · MySQL 断点保存</span></div>
+    <div id="jobs"></div>
+  </section>
+  <section class="layout">
+    <div class="box">
+      <h2 id="settingsTitle">运行设置</h2>
+      <fieldset id="options" disabled>
+        <div class="switch"><button id="demo" aria-pressed="true">本机演示</button><button id="live" aria-pressed="false">自定义题集</button></div>
+        <div id="custom" hidden>
+          <button id="pick">选择 JSON 题集</button><input id="file" type="file" accept=".json" hidden>
+          <p class="sub" id="config"></p>
+          <label><input id="judge" type="checkbox"> 同时运行大模型裁判</label>
+        </div>
+        <div class="dataset"><b id="name"></b><div class="sub" id="spec"></div></div>
+        <div class="line limit"><label for="workers">并发请求上限</label><b id="limit">4</b></div>
+        <input id="workers" type="range" min="1" max="16" value="4">
+        <div class="line sub limit"><span>1</span><span>16</span></div>
+        <div id="explain" class="sub"></div>
+        <button id="start" class="primary">开始评测</button>
+      </fieldset>
+    </div>
+    <div class="box execution">
+      <div class="line heading"><h2>执行进度</h2><span id="phase" class="chip" aria-live="polite">等待开始</span></div>
+      <div id="steps"><span>01　接口调用</span><span>02　配对评分</span><span>03　生成报告</span></div>
+      <div id="numbers">
+        <div><span>已处理请求</span><strong id="done">0 / 36</strong></div>
+        <div><span>失败或跳过</span><strong id="bad">0</strong></div>
+        <div><span>已记录尝试</span><strong id="attempts">0</strong></div>
+        <div><span>总耗时</span><strong id="elapsed">0.0 s</strong></div>
+      </div>
+      <progress id="progress" max="1" value="0"></progress>
+      <p id="note" class="sub">运行后可查看每个问题的两版请求耗时与失败原因。</p>
+      <button id="cancel" hidden>取消当前批次</button>
+      <div class="line recovery" hidden id="recovery">
+        <span class="sub" id="resumeInfo"></span><button id="retry">补跑失败和未完成项</button>
+      </div>
+      <div id="complete" hidden>
+        <div class="line heading"><h2 id="resultTitle"></h2><b id="pass" class="pill"></b></div>
+        <div id="metrics"></div>
+        <p class="sub" id="batchUsage" hidden></p>
+        <div class="actions"><a id="open" class="primary">查看逐题对比 ↗</a>
+        <a id="insights" class="link">链路诊断 ↗</a><button id="save">下载完整报告</button><button id="records">下载配对记录</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="box cases">
+    <div class="line heading"><h2>请求明细 <small id="count">0</small></h2>
+      <label><input type="checkbox" id="failOnly"> 仅看失败</label></div>
+    <div class="scroll"><table>
+      <thead><tr><th>问题 ID</th><th>基线耗时</th><th>候选耗时</th><th>尝试次数（基线 / 候选）</th><th>配对状态</th></tr></thead>
+      <tbody id="trace"></tbody>
+    </table></div>
+    <p class="empty sub" id="empty">暂无运行记录</p>
+  </section>
+  <footer id="persistence">未启用数据库时，仅在内存保留最新批次 30 分钟。</footer>
+</main>
+<dialog><div class="line heading"><h2>接口约定</h2><button id="close">关闭</button></div>
+  <p>用环境变量 RAGDIFF_BASELINE_URL 和 RAGDIFF_CANDIDATE_URL 指定两个完整 POST 地址。密钥可分别通过 RAGDIFF_BASELINE_API_KEY 和 RAGDIFF_CANDIDATE_API_KEY 设置。重启服务后生效。</p>
+  <h3>请求示例</h3><pre>{"id":"Q01","question":"文件保留多久？","topK":3}</pre>
+  <h3>响应示例</h3><pre>{
+  "id":"Q01", "answer":"30 天", "abstained":false,
+  "retrieved":["D1"], "citations":["D1"],
+  "contexts":{"D1":"文件保留 30 天。"}
+}</pre>
+  <p>启用裁判时，非拒答记录需要提供生成时的 contexts。每批最多 200 题，启用裁判后最多 50 题。单次超时和重试次数在题集 JSON 中配置。</p>
+  <p>完整报告包含问题、回答及证据原文，分享前请先脱敏。取消批次会停止本地调度，已经发出的请求可能仍会产生费用。</p>
+</dialog>
+</body>
+</html>

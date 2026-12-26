@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>质量监控 · RagDiff</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="monitor.css">
+  <script defer src="monitor.js"></script>
+  <script src="session.js"></script>
+</head>
+<body>
+<header><div class="wrap line">
+  <a class="brand" href="/"><img src="mark.svg" width="34" alt="">RagDiff</a>
+  <span class="subtitle">RAG 回归评估　v1.0</span>
+  <nav><a class="batchLink" href="/insights.html">链路诊断</a><a class="batchLink" href="/monitor.html" aria-current="page">质量监控</a><a class="batchLink" href="/datasets.html">数据集</a><a href="/batch.html">批量评测</a><a href="/history.html">实验历史</a><a href="/costs.html">评测费用</a><a href="/">评估看板</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><div class="line"><h1>质量监控</h1><span id="service" class="chip">连接中</span></div>
+      <div class="meta">跟踪每次回归，检查候选方案相对基线和上次通过版本的变化。</div></div>
+    <div class="actions"><button id="preview">试跑示例</button><button class="primary" id="create" disabled>＋ 新建计划</button></div>
+  </div>
+  <div role="alert" id="error" hidden></div>
+  <section id="summary" aria-label="最近 50 次执行统计"></section>
+  <div class="work">
+    <aside class="box">
+      <div class="line heading"><h2>回归计划</h2><button class="link" id="refresh">刷新</button></div>
+      <div id="plans"></div>
+    </aside>
+    <div class="column">
+      <section id="detail" class="box"></section>
+      <section class="box">
+        <div class="line heading"><h2>执行记录</h2><select id="filter" aria-label="筛选执行记录"><option value="">全部状态</option><option value="alert">仅告警</option><option value="PASS">已通过</option></select></div>
+        <div id="runs"></div>
+      </section>
+    </div>
+  </div>
+  <footer>统计与记录取全局最近 50 次执行 · 每 4 秒自动刷新 <a class="link" href="/examples/regression-policy.json" download>下载 CI 规则示例 ↓</a></footer>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+  <div class="line heading"><h2 id="editTitle">新建回归计划</h2><button class="plain" id="close">关闭</button></div>
+  <form id="config">
+    <div class="pair">
+      <label>计划名称<input id="title" required maxlength="80" value="客服知识库 · 回归监控"></label>
+      <label>执行间隔（分钟）<input type="number" id="interval" required min="1" max="10080" value="60"></label>
+    </div>
+    <label>评测方式<select id="mode"><option value="DEMO">本机演示 · 18 题</option><option value="LIVE">真实 RAG 接口</option><option value="JUDGE">真实 RAG 接口 + 模型裁判</option></select></label>
+    <fieldset id="live" disabled hidden>
+      <div class="pair">
+        <label>已发布数据集<select id="dataset" required></select></label>
+        <label>固定版本<select id="version" required></select></label>
+        <label>难度<select id="level"><option value="">全部</option><option value="EASY">简单</option><option value="MEDIUM">中等</option><option value="HARD">困难</option></select></label>
+        <label>Top K<input type="number" id="top" min="1" max="100" value="3" required></label>
+      </div>
+      <p class="sub">每次执行将请求服务端配置的接口，可能产生费用。<a class="link" href="/datasets.html">发布题集 ↗</a></p>
+    </fieldset>
+    <div class="line heading"><h2>质量门禁</h2><button type="button" id="add" class="link">＋ 添加指标</button></div>
+    <div class="rule sub"><span>指标</span><span>绝对阈值</span><span>允许退化</span></div>
+    <div id="rules"></div>
+    <p class="sub">比例填 0–1，延迟填毫秒。每行至少填一项。允许退化量分别对同批基线与上次通过结果生效。</p>
+    <label class="line"><input type="checkbox" id="hook">Webhook 告警与恢复通知 <span id="hookState" class="chip"></span></label>
+    <div id="invalid" class="down" role="alert"></div>
+    <div class="line bottom"><span class="sub">创建后暂停，启用定时才会自动运行。</span><button class="primary" id="save">保存计划</button></div>
+  </form>
+</dialog>
+<dialog id="sample" aria-labelledby="sampleTitle">
+  <div class="line heading"><h2 id="sampleTitle">本机示例 · 严格门禁</h2><button class="plain" id="dismiss">关闭</button></div>
+  <div id="output"></div>
+  <p class="sub">18 题模拟客服数据，召回率最低要求设为 100%。此次试跑不写入历史，也不发送通知。</p>
+</dialog>
+</body>
+</html>
