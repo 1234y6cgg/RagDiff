@@ -8,7 +8,7 @@
 
 用同一套问题并发评测两版 RAG，比较检索、答案、引用和耗时。点击退化样本，沿 Trace 追踪丢失的证据，再用质量门禁拦截回归。内置 18 道模拟题，无需模型密钥即可运行。
 
-**v1.1.0 开发版** · Java 17 · Spring Boot 3 · MySQL 8.4 · Redis 7 · JWT / RBAC · OpenAPI
+**[v1.1.0 正式版](https://github.com/1234y6cgg/RagDiff/releases/tag/v1.1.0)** · Java 17 · Spring Boot 3 · MySQL 8.4 · Redis 7 · JWT / RBAC · OpenAPI
 
 [English](docs/README.en.md) · [团队部署与 API](docs/team.md) · [单人快速运行](#快速运行) · [压测报告](docs/performance.md) · [版本说明](CHANGELOG.md)
 
@@ -23,9 +23,9 @@
 | 区分文档命中和证据完整性 | 在已发布题集运行配对评测。内置示例的两组文档召回率均为 100%，完整原文覆盖分别为 5/6 和 6/6 |
 | 复用实验参数 | 连接 MySQL 后在实验历史点击「复用参数」，也可以下载完整快照 |
 
-**从源码试用**　使用 JDK 17 运行 `./mvnw package`（Windows 使用 `.\mvnw.cmd package`），再运行 `java -jar target/ragdiff.jar`，打开 [RAG 实验室](http://127.0.0.1:8080/lab.html)。默认示例在本机运行，无需密钥。
+**直接运行**　下载 [可执行 JAR](https://github.com/1234y6cgg/RagDiff/releases/download/v1.1.0/ragdiff-1.1.0.jar)，使用 Java 17 运行 `java -jar ragdiff-1.1.0.jar`，打开 [RAG 实验室](http://127.0.0.1:8080/lab.html)。默认示例在本机运行，无需密钥。
 
-[实验室指南与模型配置](docs/lab.md) · [完整更新记录](CHANGELOG.md)
+[源码包](https://github.com/1234y6cgg/RagDiff/releases/download/v1.1.0/ragdiff-1.1.0-source.zip) · [SHA-256 校验文件](https://github.com/1234y6cgg/RagDiff/releases/download/v1.1.0/SHA256SUMS-1.1.0.txt) · [实验室指南与模型配置](docs/lab.md) · [完整更新记录](CHANGELOG.md)
 
 ![RAG 实验室对比两套方案的分块参数、回答与引用片段](docs/lab.png)
 
@@ -44,9 +44,9 @@
 
 </details>
 
-## 使用已发布的 v1.0.1 跑一次回归
+## 跑一次回归
 
-从 [v1.0.1 Release](https://github.com/1234y6cgg/RagDiff/releases/tag/v1.0.1) 下载可执行 JAR，使用 JDK 17 运行 `java -jar ragdiff-1.0.1.jar`。打开[本机评测台](http://127.0.0.1:8080/)，无需准备模型密钥。该版本尚未包含实验室。
+使用上方 JAR 启动后，打开[本机评测台](http://127.0.0.1:8080/)。如需从源码构建或部署团队版，请先解压源码包，在项目根目录执行下列命令。
 
 | 目标 | 运行方式 | 打开 |
 | --- | --- | --- |

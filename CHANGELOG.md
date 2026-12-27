@@ -1,6 +1,6 @@
 # RagDiff 发布记录
 
-## 1.1.0 · RAG 实验室（未发布）
+## [1.1.0](https://github.com/1234y6cgg/RagDiff/releases/tag/v1.1.0) · RAG 实验室
 
 ### 新增功能
 
