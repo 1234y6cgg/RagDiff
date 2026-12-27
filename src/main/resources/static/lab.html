@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RAG 实验室 · RagDiff</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="session.js"></script>
+  <script defer src="navigation.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body class="workspacePage labPage">
+<header class="rdTop"><div class="pageTools"><a href="/history.html">实验历史 ↗</a></div></header>
+<main class="wrap">
+  <div class="line intro">
+    <div><h1>检索方案对比</h1><div class="meta">用同一份文档试问，查看各自引用的原文，再评测整套问题。</div></div>
+    <a href="/datasets.html" class="link">导入文档与审核题目 ↗</a>
+  </div>
+  <fieldset id="controls" disabled>
+    <div class="box sourceBar">
+      <label>数据集<select id="source"><option value="demo">星河云 · 产品手册（示例）</option></select></label>
+      <label>版本<select id="version"></select></label>
+      <label>Top K<input id="topK" type="number" min="1" max="10" value="2" required></label>
+      <button id="run" class="primary">运行配对评测</button>
+    </div>
+    <div class="pair" id="strategies"></div>
+    <div class="sub" id="notice"></div>
+    <div class="queryBox">
+      <input id="question" maxlength="2000" placeholder="输入一个关于文档的问题" aria-label="试问问题">
+      <button class="plain" id="next">换一题</button><button id="preview">对比回答</button>
+    </div>
+  </fieldset>
+  <div role="status" id="activity"></div><div id="issue" hidden role="alert"></div>
+  <section id="results" hidden>
+    <div class="line caption"><h2>配对结果</h2><div id="files" class="actions"></div></div>
+    <div class="box" id="report"></div>
+    <div id="cases"></div>
+  </section>
+  <section id="previewBox" hidden>
+    <div class="line caption"><h2>回答与证据</h2><span class="sub">每份文档只保留排名最高的片段</span></div>
+    <div class="pair" id="answers"></div>
+  </section>
+</main>
+<template id="strategy">
+  <section class="box">
+    <div class="line"><h2></h2><label class="check"><input type="checkbox" data-field="rerank">按句子覆盖率重排</label></div>
+    <div class="parameters">
+      <label>切分方式<select data-field="split"><option value="FIXED">固定长度</option><option value="RECURSIVE">递归切分</option><option value="SEMANTIC">语义切分</option></select></label>
+      <label>分块字数<input type="number" required min="48" max="1200" data-field="size"></label>
+      <label>重叠字数<input type="number" required min="0" max="599" data-field="overlap"></label>
+    </div>
+    <div class="methods">
+      <label>检索方式<select data-field="search"><option value="BM25">BM25</option><option value="TFIDF">TF-IDF 余弦</option><option value="HYBRID">BM25 + TF-IDF</option><option value="DENSE">稠密向量</option><option value="DENSE_HYBRID">BM25 + 稠密向量</option></select></label>
+      <label>回答方式<select data-field="answer"><option value="EXTRACT">原文摘答</option><option value="CHAT">大模型生成</option></select></label>
+    </div>
+  </section>
+</template>
+</body>
+</html>

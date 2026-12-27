@@ -5,7 +5,7 @@ const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;'
 const labels = {answerF1:'回答 F1',recall:'召回率',precision:'检索精确率',mrr:'MRR',ndcg:'nDCG',
   exactMatch:'精确匹配',citationRecall:'引用召回率',citationPrecision:'引用精确率',abstention:'无答案拒答率',
   faithfulness:'忠实度',relevance:'相关性',hallucinationRate:'疑似幻觉率',p95Ms:'P95 延迟'};
-const modes = {EXAMPLE:'模拟实验',DEMO:'批量演示',OFFLINE:'离线评分',LIVE:'接口评测',JUDGE:'批量裁判',REVIEW:'裁判评分'};
+const modes = {LAB:'RAG 实验室',EXAMPLE:'模拟实验',DEMO:'批量演示',OFFLINE:'离线评分',LIVE:'接口评测',JUDGE:'批量裁判',REVIEW:'裁判评分'};
 const fmt = (key,x) => x == null ? '—' : key==='p95Ms'?Math.round(x)+' ms':(100*x).toFixed(1)+'%';
 const delta = (key,x) => (x>0?'+':'')+(key==='p95Ms'?Math.round(x)+' ms':(x*100).toFixed(1)+' pp');
 const when = t => new Date(t).toLocaleString('sv-SE',{hour12:false}).slice(5);
@@ -41,6 +41,7 @@ function renderTable() {
       '<div class="sub">K = '+e.k+'</div></td><td>'+e.paired+' / '+e.total+'</td><td>'+score(e,'recall')+'</td><td>'+
       score(e,'answerF1')+'</td><td>'+score(e,'p95Ms')+'</td><td><b class="pill '+(e.code?'down':'up')+'">'+status+
       '</b></td><td>'+(e.paired?'<a class="link" href="'+rowLink(e.id)+'">详情</a>':'')+
+      (e.mode==='LAB'?'<a class="link" href="/lab.html?history='+encodeURIComponent(e.id)+'">复用参数</a>':'')+
       '<a class="link" href="/insights.html?id='+encodeURIComponent(e.id)+'">诊断</a><button class="plain manage">管理</button></td></tr>';
   }).join('');
   $('picked').textContent=selected.length ? '对比顺序　'+selected.map(e=>e.title+' ('+e.id.slice(0,5)+')').join(' → ') :

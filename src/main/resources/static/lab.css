@@ -1,0 +1,58 @@
+.labPage main {padding-bottom:60px}
+.labPage fieldset {min-width:0;border:0;padding:0;margin:0}
+.labPage label {display:grid;gap:6px;color:#546576;font-size:13px;min-width:0}
+.labPage main input:not([type=checkbox]),.labPage select {width:100%;height:38px;padding:7px 10px;color:var(--ink);min-width:0}
+.labPage .sourceBar {display:grid;grid-template-columns:2fr 1.25fr 80px auto;gap:16px;align-items:end;padding-block:16px}
+.labPage .sourceBar button {height:38px}
+.labPage .pair,.parameters,.methods {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.labPage .pair {margin-top:15px}
+.labPage .pair>section {--accent:#536f97;overflow-wrap:anywhere}
+.labPage .pair>section+section {--accent:var(--green)}
+.labPage h2 b {background:var(--accent);display:inline-grid;place-items:center;color:white;border-radius:4px;font:600 14px/24px system-ui;width:24px;margin-right:9px}
+.labPage .check {display:flex;align-items:center;gap:5px;margin-left:auto}
+.labPage .check input {accent-color:var(--green)}
+.labPage .parameters {grid-template-columns:1.55fr 1fr 1fr;gap:12px;margin-top:17px}
+.labPage .methods {gap:12px;margin-top:12px}
+#notice {margin:12px 0 16px;overflow-wrap:anywhere}
+.labPage .queryBox {display:flex;align-items:center;gap:14px;border:1px solid #cdd8db;border-radius:9px;padding:7px 9px;background:white}
+.labPage .queryBox:focus-within {border-color:var(--green)}
+.labPage .queryBox input {border:none;font-size:15px}
+.labPage .queryBox button {white-space:nowrap;flex:none}
+.labPage .queryBox .plain {color:var(--green)}
+#issue,#activity:not(:empty) {margin-top:15px;padding:12px;background:#e7f2f0;border-radius:7px}
+#issue {color:var(--red);background:#fff0eb}
+.labPage .caption {justify-content:space-between;margin:24px 0 12px;flex-wrap:wrap}
+.labPage .reply {font-size:17px;font-weight:550;margin:17px 0 6px}
+.labPage details {border-top:1px solid var(--border);margin-top:15px;padding-top:13px}
+.labPage summary {cursor:pointer;color:#435665;font-weight:550}
+.labPage summary span {float:right;font:13px/23px Consolas,monospace;color:var(--accent)}
+.labPage blockquote {margin:10px 0;padding:1px 0 1px 14px;border-left:3px solid var(--accent);line-height:1.8;white-space:pre-wrap}
+.labPage .track {height:4px;border-radius:4px;overflow:hidden;background:#edf1f4;margin:9px 0}
+.labPage .track div {height:100%;background:var(--accent)}
+.labPage .facts {display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:16px;margin-top:17px}
+.labPage .facts strong {display:block;color:var(--green);margin-top:4px;font-size:18px}
+.labPage .facts strong span {font-weight:400;color:#536f97}
+#cases {background:white;border-radius:10px;margin-top:14px;padding:0 20px;overflow-wrap:anywhere}
+#cases details {margin:0;padding:14px 0}
+#cases details:first-child {border:none}
+#cases .pair {padding-bottom:5px}
+#cases .pair>div {min-width:0}
+#cases p {margin:10px 0}
+#files button,#files a,.labPage .link {color:var(--green)}
+@media(max-width:900px){
+  .labPage .box {padding:17px}
+  .labPage .pair {gap:10px}
+  .labPage .parameters,.labPage .methods {gap:7px}
+  .labPage .sourceBar {gap:10px}
+}
+@media(max-width:735px){
+  .labPage .pair {grid-template-columns:minmax(0,1fr)}
+  .labPage .sourceBar {grid-template-columns:minmax(0,1fr) 78px}
+  .labPage .sourceBar label:first-child,.labPage .sourceBar button {grid-column:1/-1}
+  .labPage .queryBox {flex-wrap:wrap;gap:7px;justify-content:space-between;padding:9px 13px}
+  .labPage .queryBox input {flex:1 0 100%;padding-inline:0!important}
+  .labPage .pair .line {flex-wrap:wrap;gap:6px}
+  .labPage .check {font-size:12px}
+  .labPage .caption {gap:5px}
+  .labPage #cases {padding:0 13px}
+}

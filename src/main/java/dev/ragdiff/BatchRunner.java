@@ -15,7 +15,16 @@ final class BatchRunner {
     }
     record Result(String id, String mode, String name, int total, int paired, int concurrency, int timeoutMs,
                   int retries, int attempts, long elapsedMs, List<Trace> calls, Experiment experiment,
-                  Evaluator.Report report, boolean passed, int exitCode) {}
+                  Evaluator.Report report, boolean passed, int exitCode,
+                  @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+                  Lab.Recipe lab) {
+        Result(String id, String mode, String name, int total, int paired, int concurrency, int timeoutMs,
+               int retries, int attempts, long elapsedMs, List<Trace> calls, Experiment experiment,
+               Evaluator.Report report, boolean passed, int exitCode) {
+            this(id,mode,name,total,paired,concurrency,timeoutMs,retries,attempts,elapsedMs,calls,experiment,
+                    report,passed,exitCode,null);
+        }
+    }
     record Progress(String id, String mode, String phase, int total, int completed, int failures,
                     int attempts, int judgeTotal, int judgeCompleted, long elapsedMs) {}
 
@@ -100,6 +109,20 @@ final class BatchRunner {
         if (out.error() != null) failures.incrementAndGet();
         completed.incrementAndGet();
         return out;
+    }
+
+    Result runLab(LabIndex a, LabIndex b, Dataset snapshot) throws IOException, InterruptedException {
+        var tasks = new ArrayList<Callable<RagClient.Outcome>>();
+        for (var q : plan.cases()) {
+            // The indices see only the question. Labels are joined after both runs.
+            tasks.add(() -> a.query(q.question(), plan.k()).outcome());
+            tasks.add(() -> b.query(q.question(), plan.k()).outcome());
+        }
+        var values = parallel(tasks, plan.concurrency());
+        failures.set((int) values.stream().filter(v -> v.error()!=null).count());
+        var r = combine(values);
+        return new Result(id,mode,r.name,r.total,r.paired,r.concurrency,r.timeoutMs,r.retries,r.attempts,
+                r.elapsedMs,r.calls,r.experiment,r.report,r.passed,r.exitCode,Lab.recipe(snapshot,a,b,plan.k(),r.experiment));
     }
 
     private Result combine(List<RagClient.Outcome> calls) throws InterruptedException, IOException {

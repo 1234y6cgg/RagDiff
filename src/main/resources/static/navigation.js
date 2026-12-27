@@ -3,6 +3,7 @@
   const pages = [
     ['/', '评估看板', 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
     ['/datasets.html', '数据集', 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6 M4 12a8 3 0 0 0 16 0'],
+    ['/lab.html', 'RAG 实验室', 'M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8'],
     ['/batch.html', '批量评测', 'M3 5h12M3 12h8M3 19h8 M15 10l7 4.5-7 4.5z'],
     ['/history.html', '实验历史', 'M3 4v5h5 M3 9a9 9 0 1 1 0 6 M12 7v5l3 2'],
     ['/insights.html', '链路诊断', 'M3 4h6v5H3z M15 15h6v5h-6z M9 6.5h6q3 0 3 3v5 M15 17.5H9q-3 0-3-3V9'],
@@ -20,7 +21,7 @@
   menu.innerHTML = '<div class="railBrand"><a class="brand" href="/"><img src="/mark.svg" width="30" alt="">RagDiff</a>'+
     '<button class="plain railClose" aria-label="关闭导航">'+icon('M5 5l14 14M5 19L19 5')+'</button></div>'+
     pages.map(([href,name,d],i) =>
-      (i===0 || i===4 ? '<div class="railLabel">'+(i===0?'评测':'分析')+'</div>' : '')+
+      (i===0 || i===5 ? '<div class="railLabel">'+(i===0?'评测':'分析')+'</div>' : '')+
       '<a href="'+href+'"'+(href===path?' aria-current="page"':'')+'>'+icon(d)+name+'</a>').join('')+
     '<div class="railBottom"><a href="/swagger-ui/index.html">'+icon('M8 5H5v14h3 M16 5h3v14h-3 M14 8l-4 8')+'API 文档 ↗</a>'+
     '<a href="/account.html">'+icon('M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0 M4 21v-2q0-5 8-5t8 5v2')+

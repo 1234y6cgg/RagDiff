@@ -8,11 +8,30 @@
 
 用同一套问题并发评测两版 RAG，比较检索、答案、引用和耗时。点击退化样本，沿 Trace 追踪丢失的证据，再用质量门禁拦截回归。内置 18 道模拟题，无需模型密钥即可运行。
 
-**v1.0.1** · Java 17 · Spring Boot 3 · MySQL 8.4 · Redis 7 · JWT / RBAC · OpenAPI
+**v1.1.0 开发版** · Java 17 · Spring Boot 3 · MySQL 8.4 · Redis 7 · JWT / RBAC · OpenAPI
 
 [English](docs/README.en.md) · [团队部署与 API](docs/team.md) · [单人快速运行](#快速运行) · [压测报告](docs/performance.md) · [版本说明](CHANGELOG.md)
 
-![v1.0.1 评估看板](docs/dashboard.png)
+## v1.1.0 更新 · RAG 实验室
+
+**两套方案都找到了备份手册，为什么一个回答 7 天，另一个回答 30 天？** 打开实验室的第一道示例题，展开两边的引用片段。固定分块切断了专业版条款，摘答选中了基础版的期限。
+
+| 这次可以做什么 | 如何体验 |
+| --- | --- |
+| 直接用自己的文档试问 | 在数据集导入 PDF、DOCX、Markdown 或 TXT，点击「实验室试问」 |
+| 并排比较两套检索方案 | 调整分块、重叠和 Top K，切换 BM25、TF-IDF 或混合检索，查看原文位置与评分 |
+| 区分文档命中和证据完整性 | 在已发布题集运行配对评测。内置示例的两组文档召回率均为 100%，完整原文覆盖分别为 5/6 和 6/6 |
+| 复用实验参数 | 连接 MySQL 后在实验历史点击「复用参数」，也可以下载完整快照 |
+
+**从源码试用**　使用 JDK 17 运行 `./mvnw package`（Windows 使用 `.\mvnw.cmd package`），再运行 `java -jar target/ragdiff.jar`，打开 [RAG 实验室](http://127.0.0.1:8080/lab.html)。默认示例在本机运行，无需密钥。
+
+[实验室指南与模型配置](docs/lab.md) · [完整更新记录](CHANGELOG.md)
+
+![RAG 实验室对比两套方案的分块参数、回答与引用片段](docs/lab.png)
+
+## 评估看板
+
+![评估看板](docs/dashboard.png)
 
 **看一次回归**　示例中回答 F1 从 63.2% 升到 90.0%，仍有 3 道题退化。点击「3 退化」可筛出 Q02、Q07 和 Q09，逐题核对答案与文档排名。
 
@@ -25,9 +44,9 @@
 
 </details>
 
-## 跑一次回归
+## 使用已发布的 v1.0.1 跑一次回归
 
-从 [GitHub Releases](https://github.com/1234y6cgg/RagDiff/releases/latest) 下载可执行 JAR，使用 JDK 17 运行 `java -jar ragdiff-1.0.1.jar`。打开[本机评测台](http://127.0.0.1:8080/)，无需准备模型密钥。需要团队版或自行构建时，下载源码包，进入解压后的项目目录。
+从 [v1.0.1 Release](https://github.com/1234y6cgg/RagDiff/releases/tag/v1.0.1) 下载可执行 JAR，使用 JDK 17 运行 `java -jar ragdiff-1.0.1.jar`。打开[本机评测台](http://127.0.0.1:8080/)，无需准备模型密钥。该版本尚未包含实验室。
 
 | 目标 | 运行方式 | 打开 |
 | --- | --- | --- |

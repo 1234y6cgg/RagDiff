@@ -80,6 +80,8 @@ async function load(id,tab='items',initial=false) {
   $('stamp').textContent=(draft.archived?'已归档':draft.latest?'最新发布 v'+draft.latest:'尚未发布')+'　·　更新于 '+date(draft.updatedMs);
   for(const key of ['upload','generate','manual','publish']) $(key).hidden=draft.archived;
   $('manual').disabled=$('generate').disabled=!draft.sources.length;
+  $('openLab').hidden=draft.archived||!draft.sources.length;
+  $('openLab').href='/lab.html?dataset='+encodeURIComponent(draft.id)+'&version=draft';
   const count=state=>draft.items.filter(i=>i.label.state===state).length;
   $('publish').disabled=!count('APPROVED');
   $('stats').innerHTML=[['题目总数',draft.items.length],...Object.keys(states).map(k=>[states[k],count(k)])]
@@ -122,7 +124,7 @@ function show(tab) {
       '<p class="zero">尚未导入文档</p>';
   } else {
     rows.innerHTML=versions.map(v=>'<div class="entry detail"><div><b>v'+v.number+'　'+esc(v.note||'已发布')+'</b><div class="sub">'+date(v.savedMs)+' · '+v.count+' 题</div></div>'+
-      '<div class="actions"><button data-version="'+v.number+'">查看与对比</button><button class="primary" data-use="'+v.number+'">导出或评测</button></div></div>').join('')||
+      '<div class="actions"><a class="link" href="/lab.html?dataset='+encodeURIComponent(draft.id)+'&amp;version='+v.number+'">实验室 ↗</a><button data-version="'+v.number+'">查看与对比</button><button class="primary" data-use="'+v.number+'">导出或评测</button></div></div>').join('')||
       '<p class="zero">审核通过题目后即可发布版本。</p>';
   }
 }

@@ -41,7 +41,17 @@ async function main(){
   await api('datasets/demo',{token:member,project:a,method:'POST',code:403});
   await api('evaluate?save=true',{token:member,project:a,method:'POST',body:require('../examples/demo.json'),code:403});
   await api('evaluate',{token:member,project:a,method:'POST',body:require('../examples/demo.json')});
+  const lab={datasetId:'demo',version:1,k:2,
+    baseline:{split:'FIXED',size:64,overlap:0,search:'BM25',rerank:false,answer:'EXTRACT'},
+    candidate:{split:'RECURSIVE',size:96,overlap:12,search:'HYBRID',rerank:true,answer:'EXTRACT'}};
+  await api('lab/run',{project:a,token:member,method:'POST',body:lab,code:403});
   await grant(a,'EDITOR');
+  const paired=await api('lab/run',{project:a,token:member,method:'POST',body:lab});
+  assert.equal(paired.paired,7);
+  const labResult='history/'+paired.id+'/result';
+  assert.deepEqual((await api(labResult,{project:a})).lab.candidate.strategy,lab.candidate);
+  await api(labResult,{project:b,code:404});
+  assert.equal((await api('insights/'+paired.id,{project:a})).report.total,7);
   const set=await api('datasets/demo',{token:member,project:a,method:'POST'});
   await api('datasets/'+set.id,{project:b,code:404});
   assert.equal((await api('datasets',{project:b})).items.length,0);
@@ -70,7 +80,7 @@ async function main(){
   assert.equal(state.runs[0]?.decision?.status,'PASS');
   assert.equal(state.runs[0].jobId,triggered.jobId);
   assert.equal((await api('monitors',{project:a})).runs.length,0);
-  assert.equal((await api('history',{project:a})).total,1);
+  assert.equal((await api('history',{project:a})).total,2);
   assert.equal((await api('history',{project:b})).total,2);
   await api('history/'+job.id+'/result',{project:b,code:404});
   await api('insights/'+job.id,{project:b,code:404});
@@ -78,6 +88,7 @@ async function main(){
   const spec=await (await fetch(base+'/v3/api-docs')).json();
   assert.ok(spec.paths['/api/batches/run'].post.security[0].project);
   assert.ok(spec.paths['/api/batches/run'].post.requestBody);
+  assert.ok(spec.paths['/api/lab/run'].post.security[0].project);
   await api('auth/logout',{method:'POST'});
   await api('auth/me',{code:401});
   console.log('PASS login, revocation, project roles, workspace isolation, immutable history, queue, monitor, Swagger · paths',Object.keys(spec.paths).length);

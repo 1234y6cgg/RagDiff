@@ -22,6 +22,7 @@ final class HistoryAnalysis {
                 questions.put(s.id(), annotation(s.question(), s.relevant(), s.references()));
             }
         }
+        if (result.lab()!=null) return hash(List.of(result.lab().datasetId(),result.lab().version(),questions));
         return hash(questions);
     }
 
@@ -43,7 +44,7 @@ final class HistoryAnalysis {
             Object rubric = judge != null && Set.of("faithfulness","relevance","hallucinationRate").contains(key)
                     ? List.of(judge.mode(), judge.model(), judge.rubric()) : "";
             String source = switch (result.mode()) {
-                case "DEMO", "EXAMPLE" -> result.mode();
+                case "LAB", "DEMO", "EXAMPLE" -> result.mode();
                 case "LIVE", "JUDGE" -> "HTTP";
                 default -> "LOG";
             };
@@ -62,7 +63,7 @@ final class HistoryAnalysis {
             Score left = item.getValue(), right = b.scores().get(metric);
             if (right == null) continue;
             String warning = null;
-            if (!a.suite().equals(b.suite())) warning = "问题或参考标注不同";
+            if (!a.suite().equals(b.suite())) warning = "数据集版本、问题或参考标注不同";
             else if (a.k() != b.k()) warning = "Top K 不同";
             else if (a.code() >= 3 || b.code() >= 3) warning = "包含异常批次";
             else if (!left.cohort.equals(right.cohort)) warning = "来源、有效样本或裁判不同";

@@ -4,6 +4,16 @@
 
 A local regression dashboard and CLI for retrieval-augmented generation. Compare two runs on the same questions, inspect regressions, and enforce quality thresholds in CI. The dashboard is in Chinese.
 
+## v1.1.0 · RAG Lab on the main branch
+
+Build from source with JDK 17 using `./mvnw package` and run `java -jar target/ragdiff.jar`. Open [RAG Lab](http://127.0.0.1:8080/lab.html) to compare chunking, retrieval, reranking, answers and citations side by side. The default example runs locally without API keys.
+
+Both default strategies retrieve the right document for every answerable question. Only five of six annotated quotes survive the first strategy's chunk boundaries, compared with six of six for the second. Inspect the first question to see why this changes the answer from 7 to 30 days.
+
+Try a draft document, run a paired evaluation on a published dataset, or restore a saved configuration from MySQL history. See the [lab guide](lab.md) for optional embedding and chat endpoints. The v1.0.1 release predates this feature.
+
+![RAG Lab comparing answers and retrieved evidence](lab.png)
+
 ## v1.0.1 · Dashboard and team deployment
 
 ![Dashboard with paired results](dashboard.png)

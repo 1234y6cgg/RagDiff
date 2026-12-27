@@ -16,7 +16,7 @@ class ApiDocs {
                 .addSecuritySchemes("jwt",new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT"))
                 .addSecuritySchemes("project",new SecurityScheme().type(SecurityScheme.Type.APIKEY)
                         .in(SecurityScheme.In.HEADER).name("X-Project-Id").description("登录后从 profile.projects 选择项目 id"));
-        return new OpenAPI().components(schemas).info(new Info().title("RagDiff API").version("1.0.1")
+        return new OpenAPI().components(schemas).info(new Info().title("RagDiff API").version("1.1.0")
                 .description("团队模式先调用 POST /api/auth/login，在 Authorize 填入原始 token 和项目编号。单人模式仅供本机使用。"));
     }
 
@@ -28,6 +28,7 @@ class ApiDocs {
                 case "AccountController" -> "账号与项目";
                 case "BatchController" -> "批量评测";
                 case "HistoryController" -> "实验与费用";
+                case "LabController" -> "RAG 实验室";
                 case "DatasetController" -> "数据集";
                 case "MonitorController" -> "质量监控";
                 case "InsightController" -> "链路诊断";

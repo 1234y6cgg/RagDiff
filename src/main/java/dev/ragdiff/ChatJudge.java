@@ -80,16 +80,7 @@ final class ChatJudge implements Judge.Client {
         var messages = List.of(Map.of("role", "system", "content", instructions),
                 Map.of("role", "user", "content", Input.JSON.writeValueAsString(evidence)));
         var body = Map.of("model", model, "temperature", 0, "stream", false, "messages", messages);
-        var builder = HttpRequest.newBuilder(uri)
-                .timeout(Duration.ofSeconds(60))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofByteArray(Input.JSON.writeValueAsBytes(body)));
-        if (meter.traceId!=null) builder.header("traceparent",Pipeline.header(meter.traceId,meter.spanId));
-        if (!key.isEmpty()) builder.header("Authorization", "Bearer " + key);
-        var response = HTTP.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
-        if (response.statusCode() != 200) throw new HttpFailure(response.statusCode());
-        if (response.body().length > 512 * 1024) throw new IOException("Oversized response");
-        var bodyJson = Input.JSON.readTree(response.body());
+        var bodyJson = post(body, meter, 512 * 1024);
         meter.tokens = Panel.Tokens.read(bodyJson.path("usage"));
         var choice = bodyJson.at("/choices/0");
         var content = choice.at("/message/content");
@@ -101,5 +92,19 @@ final class ChatJudge implements Judge.Client {
             raw = raw.substring(7, raw.length() - 3).strip();
         }
         return Input.JSON.readValue(raw,type);
+    }
+
+    com.fasterxml.jackson.databind.JsonNode post(Object body, Judge.Meter meter, int limit)
+            throws IOException, InterruptedException {
+        var builder = HttpRequest.newBuilder(uri)
+                .timeout(Duration.ofSeconds(60))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofByteArray(Input.JSON.writeValueAsBytes(body)));
+        if (meter.traceId!=null) builder.header("traceparent",Pipeline.header(meter.traceId,meter.spanId));
+        if (!key.isEmpty()) builder.header("Authorization", "Bearer " + key);
+        var response = HTTP.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
+        if (response.statusCode() != 200) throw new HttpFailure(response.statusCode());
+        if (response.body().length > limit) throw new IOException("Oversized response");
+        return Input.JSON.readTree(response.body());
     }
 }
